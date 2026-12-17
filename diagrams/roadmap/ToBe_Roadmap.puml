@@ -1,0 +1,25 @@
+@startgantt ToBe_Roadmap
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+Project starts 2026-12-01
+
+[Подготовка] lasts 2 months
+[Проектирование] starts at [Подготовка]'s end and lasts 6 months
+[Внедрение] starts at [Проектирование]'s end and lasts 9 months
+[Запуск] starts at [Внедрение]'s end and lasts 1 month
+[Эксплуатация] starts at [Запуск]'s end and lasts 18 months
+
+[Подготовка] is colored in #BF8F00
+[Проектирование] is colored in #548235
+[Внедрение] is colored in #2E75B6
+[Запуск] is colored in #C00000
+[Эксплуатация] is colored in #7F7F7F
+
+note bottom
+  Ключевые точки
+  Архитектура и бюджет согласованы
+  Площадка и LMS готовы
+  Пилот и аудит пройдены
+  Запуск и восстановление проверены
+end note
+@endgantt

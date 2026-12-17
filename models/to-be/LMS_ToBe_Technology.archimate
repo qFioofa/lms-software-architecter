@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<archimate:model xmlns:archimate="http://www.archimatetool.com/archimate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="LMS_ToBe_Technology" id="id-7944860948ed48b9bd2e1efc4855f121" version="5.0.0">
+  <folder name="Business" id="id-4290a411741c464fbef82c0cbed6a27c" type="business">
+    <element xsi:type="archimate:BusinessActor" name="Студент" id="id-b6f1cf4c055d4e0696d650ae4d21d665" />
+    <element xsi:type="archimate:BusinessActor" name="Преподаватель" id="id-e5c0f97213b24b3bbbf2305268c54e62" />
+    <element xsi:type="archimate:BusinessActor" name="Сотрудник деканата" id="id-958ab0c684f646cca00fa7536507c918" />
+    <element xsi:type="archimate:BusinessActor" name="Сотрудник ИТ/ИБ" id="id-d1ff48a58a914eebb2d8df46b09938e9" />
+    <element xsi:type="archimate:BusinessRole" name="Обучающийся" id="id-2c37bb693d944984beefa2a111288147" />
+    <element xsi:type="archimate:BusinessRole" name="Преподаватель" id="id-90728c3137c7465b9b402c54b1ab6393" />
+    <element xsi:type="archimate:BusinessRole" name="Академический администратор" id="id-f67d38eb2294450cb979355b2c61c84d" />
+    <element xsi:type="archimate:BusinessRole" name="Специалист ИБ" id="id-955cc0e0be9144e6b690a8d814ef7317" />
+    <element xsi:type="archimate:BusinessService" name="Образовательная услуга" id="id-18450f3fcf80471aae919a410af52dc0" />
+    <element xsi:type="archimate:BusinessService" name="Услуга учёта успеваемости" id="id-974d71cff27040a4a327067832ac16f5" />
+    <element xsi:type="archimate:BusinessProcess" name="Проведение курса" id="id-e29badf3e80d48d0a67a62ab3b0a6665" />
+    <element xsi:type="archimate:BusinessProcess" name="Ведение академических записей" id="id-e24d9d7d562a4b3a9233e00568712ad1" />
+  </folder>
+  <folder name="Application" id="id-ee61ba8862c948b28942d5fb38c53eae" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="LMS на Rails (референс Canvas LMS)" id="id-3ae77124d44d4432b5e8be708f4d3b70">
+      <documentation>Единая платформа обучения на Ruby on Rails: курсы, задания, оценивание, уведомления, личный кабинет. Canvas LMS используется как референс архитектуры и функциональности (AGPL-3.0), а не как обязательный форк.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Интеграционная платформа (API Gateway)" id="id-c063732e9ada40a29b8f66a7505c5806">
+      <documentation>Маршрутизация, трансформация и контроль обмена данными между LMS и legacy-системой деканата.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Система деканата (legacy, внешняя)" id="id-148e789dcf934901bfa0ef81a9f2eda5">
+      <documentation>Существующая система академического учёта. В целевой модели рассматривается как внешняя система, требующая адаптера.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Аналитический модуль (BI)" id="id-79dcda30c78648ffa425e7471dd8101c">
+      <documentation>Отчётность по качеству обучения и активности пользователей на обезличенных данных.</documentation>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Образовательный сервис" id="id-b38637b2a9474b38a36079a632617abd" />
+    <element xsi:type="archimate:ApplicationService" name="Академический учёт" id="id-29ee60465f364a15b74a2400c9aab78c" />
+    <element xsi:type="archimate:ApplicationService" name="Интеграция академических данных" id="id-504f79937f924770b0d59bdecbb3638f" />
+    <element xsi:type="archimate:DataObject" name="Персональные данные" id="id-d9ced5e0b1664b1fa32b5a372e214db3" />
+    <element xsi:type="archimate:DataObject" name="Академические записи" id="id-230b7280c6164dbea5edbef09c297dce" />
+    <element xsi:type="archimate:DataObject" name="Учебный контент" id="id-3d207ae30ff047c4a964958740a96b6b" />
+    <element xsi:type="archimate:DataObject" name="Журналы аудита" id="id-fc54a82bc5a64ae8a7cc4de3ae814a16" />
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-b3e41160428248f3a5ec08d6dbf1cdc9" type="technology">
+    <element xsi:type="archimate:Node" name="Yandex Cloud, регион ru-central1 (РФ)" id="id-4caa4a646d13485089366190f950eca7">
+      <documentation>Облачная площадка в Российской Федерации. Обеспечивает локализацию персональных данных по 152-ФЗ.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Зона доступности A" id="id-0999a7bf107e4087a8a3dcc8c4d48338" />
+    <element xsi:type="archimate:Node" name="Зона доступности B" id="id-ff2cab2cff2a4c52875aad376cc9e87c" />
+    <element xsi:type="archimate:Node" name="Зона доступности D" id="id-bd284215782e4a9f884354d581d175c6" />
+    <element xsi:type="archimate:Node" name="VPC (облачная сеть университета)" id="id-d091040b64854909bb8b55103e0002b3" />
+    <element xsi:type="archimate:Node" name="DMZ / публичная подсеть" id="id-b1ed1aeadde34a83aee279d5dd4830e0" />
+    <element xsi:type="archimate:Node" name="Приватная подсеть приложений" id="id-05f2ca093c7f49669f9897fa06baa68b" />
+    <element xsi:type="archimate:Node" name="Приватная подсеть данных" id="id-1429abb918794a8684c0c2c3dd6d0071" />
+    <element xsi:type="archimate:Node" name="Management / security подсеть" id="id-6aa79539622a4849ac70c8931f504db4" />
+    <element xsi:type="archimate:Node" name="Managed Kubernetes (prod)" id="id-5c2e9b13cdd04f599366062c6d70a7cb">
+      <documentation>Отказоустойчивый кластер для LMS и интеграционных сервисов. Master управляется провайдером.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Группа worker-узлов (5 × 8 vCPU / 32 GB)" id="id-c9758f978d52430697469fb5879df7ce">
+      <documentation>Рабочие узлы production-кластера с автомасштабированием.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Kubernetes staging (2 × 4 vCPU / 16 GB)" id="id-9b5cff200016496fb0c2778d18fb6235" />
+    <element xsi:type="archimate:Node" name="Kubernetes dev/test (1 × 4 vCPU / 16 GB)" id="id-71bb99b957a640f1a89ff3ae023c17f4" />
+    <element xsi:type="archimate:Node" name="Managed PostgreSQL 16 (HA)" id="id-d33ea47ccdd94b1e8e592c182611d389">
+      <documentation>Двухузловой кластер СУБД с синхронной репликацией, PITR и резервным копированием.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Managed Valkey (HA)" id="id-9345a92ebe0449139bbad42a26fb946a">
+      <documentation>Кэш сессий и горячих данных, два узла в разных зонах доступности.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Object Storage (S3)" id="id-2be01d5614cb4a8fbb603d75abba5229">
+      <documentation>Хранение учебного контента, вложений и резервных копий.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Application Load Balancer" id="id-a381b2fdeca24881af998b0a0bb6b59f" />
+    <element xsi:type="archimate:Node" name="Cloud CDN" id="id-b2385325be4943888f7084579da7cebf" />
+    <element xsi:type="archimate:Node" name="Smart Web Security" id="id-88edccb6581740778c19535864394f77">
+      <documentation>Защита веб-приложений и API на L7, включая Cloud WAF и rate limiting.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="DDoS Protection" id="id-478b18b102664f19a01d1f7c57f1b4b3">
+      <documentation>Базовая защита L3-L4.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="KMS" id="id-b4d874f3ab7040eea29045e496ebf4ea" />
+    <element xsi:type="archimate:Node" name="Cloud Backup / хранилище резервных копий" id="id-110b9d22f2364bc5bf44b2211050a284" />
+    <element xsi:type="archimate:Node" name="Yandex Monitoring" id="id-0f21c4d28ad84ad7a0dd9552f555ae24" />
+    <element xsi:type="archimate:Node" name="Audit Trails" id="id-e1a30d9d227f4e99901f7d756be750bd" />
+    <element xsi:type="archimate:Node" name="MaxPatrol SIEM" id="id-9bf5c0c20c9c4c58ab74e652850de227">
+      <documentation>Сбор и корреляция событий ИБ, алертинг, поддержка IR-процессов.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="MaxPatrol VM" id="id-0e47a6c61a0a481db8e794eadef79d19" />
+    <element xsi:type="archimate:Node" name="Bastion" id="id-2b2f7ce5caeb4f5f9dfaf53f76cafcfd" />
+    <element xsi:type="archimate:Node" name="Keycloak" id="id-45abc58fe93a427e9e7836020a7b0bdb" />
+    <element xsi:type="archimate:Node" name="HashiCorp Vault" id="id-7f852f4f9db84c3784d915ae7291dc82" />
+    <element xsi:type="archimate:Node" name="Container Registry" id="id-3c64a6d0727442dc800475105c16053a" />
+    <element xsi:type="archimate:Node" name="CI/CD (GitLab Runner)" id="id-1015991a5f834552b6d3e1a495a4ed4d" />
+    <element xsi:type="archimate:Node" name="DNS" id="id-bcbf738ec4774a58aaa45965c66ae1a2" />
+    <element xsi:type="archimate:Node" name="Kaspersky Endpoint Security" id="id-bb62c32aa34748fb9bb4f7dc02777c07" />
+    <element xsi:type="archimate:SystemSoftware" name="Kubernetes 1.30" id="id-a9d6771ea594409aad9fcecef9ea89a6" />
+    <element xsi:type="archimate:SystemSoftware" name="NGINX Ingress" id="id-137b59d937404805ac237086723ee773" />
+    <element xsi:type="archimate:SystemSoftware" name="cert-manager" id="id-8e01bc11b5b94e68bd8cc2c9de3bfe3f" />
+    <element xsi:type="archimate:SystemSoftware" name="External Secrets Operator" id="id-60e373eefe9b4db69bdcef6762db9019" />
+    <element xsi:type="archimate:SystemSoftware" name="Ruby on Rails" id="id-3997371655534e65973cd1f7f1bbdf9a">
+      <documentation>Фреймворк реализации LMS. Rails-монолит с фоновыми задачами, PostgreSQL, Valkey и S3.</documentation>
+    </element>
+    <element xsi:type="archimate:SystemSoftware" name="Puma" id="id-02af9e1c596049e08513efc0ec2d145a">
+      <documentation>Rails application server для web-процессов LMS.</documentation>
+    </element>
+    <element xsi:type="archimate:SystemSoftware" name="PostgreSQL 16" id="id-08f1123ea07f4154b94142f8ead6c773" />
+    <element xsi:type="archimate:SystemSoftware" name="Valkey" id="id-241a262e9065436b9957efae83f4cc37" />
+    <element xsi:type="archimate:SystemSoftware" name="Keycloak" id="id-ad171f7c76ee4cbebbd5b0537a283d26" />
+    <element xsi:type="archimate:SystemSoftware" name="MaxPatrol Agent" id="id-04a4ca57343d41d8aa86f3ae4fe243cb" />
+    <element xsi:type="archimate:TechnologyService" name="IaaS / Compute" id="id-a113fd48e61f4c71921d5c32fda493c4" />
+    <element xsi:type="archimate:TechnologyService" name="Kubernetes as a Service" id="id-55cf3ead695f4b71b05a96db77419879" />
+    <element xsi:type="archimate:TechnologyService" name="DBaaS PostgreSQL" id="id-753a809aac2941e0b3f76ac27e6142aa" />
+    <element xsi:type="archimate:TechnologyService" name="Cache as a Service" id="id-2b84854b19b241be8382c67385cdd657" />
+    <element xsi:type="archimate:TechnologyService" name="Object Storage Service" id="id-573d958c6e474193a226d34988000e49" />
+    <element xsi:type="archimate:TechnologyService" name="Load Balancing Service" id="id-b09581386a654426a0d86b9f08546a87" />
+    <element xsi:type="archimate:TechnologyService" name="CDN Service" id="id-21a94ac9bf5f49b6b1098bbe7c422307" />
+    <element xsi:type="archimate:TechnologyService" name="WAF Service" id="id-f4c72286e5214e2daf0a1b239b98ad46" />
+    <element xsi:type="archimate:TechnologyService" name="DDoS Protection Service" id="id-281ff774322a470b998e3fccec2330a7" />
+    <element xsi:type="archimate:TechnologyService" name="Backup Service" id="id-1f016b0b42f74b2b9142a4bc3c36ab5d" />
+    <element xsi:type="archimate:TechnologyService" name="Monitoring Service" id="id-47cbd3b990c046ffbe5e31f1123138dc" />
+    <element xsi:type="archimate:TechnologyService" name="Logging / Audit Service" id="id-92420eebc7a24e3bbb3ce6863a35a1f3" />
+    <element xsi:type="archimate:TechnologyService" name="Identity &amp; Access Service" id="id-b25ad4825aec4efd8a9c21001e631b35" />
+    <element xsi:type="archimate:TechnologyService" name="Key Management Service" id="id-5009d3ea0d844529b68ff052688ef45f" />
+    <element xsi:type="archimate:TechnologyService" name="Network Service" id="id-5bf4d644ded04d0c91edfb11c3e45e8e" />
+    <element xsi:type="archimate:TechnologyService" name="SIEM Service" id="id-d80d5dea5f1f4005ad3c03ade0e77a36" />
+    <element xsi:type="archimate:TechnologyService" name="Vulnerability Management Service" id="id-2595610e8ef84d1398737b8cc12df1fc" />
+    <element xsi:type="archimate:TechnologyService" name="CI/CD Service" id="id-9599e59f31d74806839b543285b6091a" />
+    <element xsi:type="archimate:TechnologyService" name="Secrets Management Service" id="id-87170f4d5cff41778801ec2733ddf65f" />
+    <element xsi:type="archimate:TechnologyService" name="DNS Service" id="id-ee30f7b923354aa5b99870ada6e12113" />
+    <element xsi:type="archimate:TechnologyService" name="Container Registry Service" id="id-72d9bb21862e440da94a21f862f0f7a5" />
+    <element xsi:type="archimate:TechnologyService" name="Remote Access Service" id="id-2800e94da52b4994b8a3ce98c50a4c30" />
+    <element xsi:type="archimate:TechnologyService" name="Endpoint Protection Service" id="id-f1b04c369f944f56ab5d60b5d797a45d" />
+    <element xsi:type="archimate:TechnologyInterface" name="HTTPS 443 (TLS 1.2/1.3)" id="id-97747515e8eb4f39bdbc6edba44b6ec7" />
+    <element xsi:type="archimate:TechnologyInterface" name="ГОСТ TLS (КриптоПро)" id="id-15a593d5a4444b039da7b899f070f42b" />
+    <element xsi:type="archimate:TechnologyInterface" name="OIDC / SAML 2.0" id="id-3bc35015de3148b78d41028a714091aa" />
+    <element xsi:type="archimate:TechnologyInterface" name="JDBC / TLS" id="id-fcd212e043744e7a8c95147997f10868" />
+    <element xsi:type="archimate:TechnologyInterface" name="S3 API" id="id-407da16ecf0c4ef8b44eebbb501a358d" />
+    <element xsi:type="archimate:TechnologyInterface" name="Syslog / TLS" id="id-c31c3378b70a45538672efe3816b7f9d" />
+    <element xsi:type="archimate:TechnologyInterface" name="Kubernetes API" id="id-4f6445b72d3443cfb6d0c926a99d2cff" />
+    <element xsi:type="archimate:TechnologyInterface" name="SSH via Bastion" id="id-ffd7d635fa654c7f961f931d5be2d47a" />
+    <element xsi:type="archimate:CommunicationPath" name="Интернет" id="id-0c1898493be14007a8a7745dd2cb591f" />
+    <element xsi:type="archimate:CommunicationPath" name="VPC routing / subnets" id="id-7528446b027e41e18efed6813cafde3b" />
+    <element xsi:type="archimate:CommunicationPath" name="Private peering к сети университета" id="id-668b280254ef4279a2afd095ac68a83a" />
+    <element xsi:type="archimate:Artifact" name="Container images" id="id-5cf2208229384b3984a9f5d25467a8d4" />
+    <element xsi:type="archimate:Artifact" name="Encrypted backups" id="id-09509e6844924be3ad7385a8fd298afa" />
+    <element xsi:type="archimate:Artifact" name="Audit / security logs" id="id-24608ef72e504f0eaabdc8151e51c213" />
+    <element xsi:type="archimate:Artifact" name="Terraform state" id="id-5597975f1f8a482aa2d36989fe9e24d6" />
+    <element xsi:type="archimate:Artifact" name="K8s manifests / Helm charts" id="id-ff0669553eae4efc863c590830e6aac6" />
+    <element xsi:type="archimate:Artifact" name="Secrets (KMS-encrypted)" id="id-14fa000457124e5bac2226643a3a3811" />
+    <element xsi:type="archimate:Artifact" name="Database dumps" id="id-ca04246469ec4d82842731e894af3488" />
+    <element xsi:type="archimate:TechnologyProcess" name="CI/CD pipeline" id="id-675ddda7a2c2497192929009d41adfe4" />
+    <element xsi:type="archimate:TechnologyProcess" name="Backup job" id="id-a71d1e6e109e439a92f45a996f5efd56" />
+    <element xsi:type="archimate:TechnologyProcess" name="Incident response" id="id-2e83a12063a24d168d8e58e4d4998e2f" />
+    <element xsi:type="archimate:TechnologyProcess" name="Vulnerability scan" id="id-1f2ac5e3065f4773974b8613c403325c" />
+  </folder>
+  <folder name="Motivation" id="id-df5220e876474baf934bce3a869a8566" type="motivation">
+    <element xsi:type="archimate:Goal" name="Доступность LMS ≥ 99,9% в месяц" id="id-fc159750bb314c68b2e45fd3ea30c179" />
+    <element xsi:type="archimate:Goal" name="Соответствие 152-ФЗ и требованиям СБ" id="id-586fb4be0be64ecf944ccf1f412c5c0e" />
+    <element xsi:type="archimate:Goal" name="Стоимость владения ≤ 50 млн ₽" id="id-8c42122d77b945498905fef791ebe6d4" />
+    <element xsi:type="archimate:Requirement" name="Локализация ПДн граждан РФ на территории РФ" id="id-0c3310d1e6ef4f69940227510293575c">
+      <documentation>152-ФЗ, ст. 18: хранение и обработка персональных данных в российском регионе облака.</documentation>
+    </element>
+    <element xsi:type="archimate:Requirement" name="Шифрование данных при передаче и хранении" id="id-fc8e6e09ff054f99859de313bf33c6d3">
+      <documentation>TLS 1.2/1.3, ГОСТ TLS для внешних каналов, шифрование дисков и резервных копий.</documentation>
+    </element>
+    <element xsi:type="archimate:Requirement" name="RPO ≤ 1 ч, RTO ≤ 4 ч" id="id-54e0ac210d3f47248113b1eca827fe73" />
+    <element xsi:type="archimate:Requirement" name="Многофакторная аутентификация и RBAC" id="id-6030f1cf3277419b92f021cf168674ab" />
+    <element xsi:type="archimate:Requirement" name="Непрерывный мониторинг и аудит событий ИБ" id="id-1d8bb4dc90d04a7c8a4c8dc2a9e43962" />
+    <element xsi:type="archimate:Requirement" name="Резервное копирование 3-2-1 с проверкой восстановления" id="id-c4dd5267bf0a41f7b81c52a4ea17aec5" />
+    <element xsi:type="archimate:Constraint" name="Бюджет проекта ≤ 50 000 000 ₽" id="id-9f31d9265b97404ba3a78afc2da79d9b" />
+    <element xsi:type="archimate:Principle" name="Multi-AZ по умолчанию" id="id-95ac1e6ef4f84b74bf5fc722f8f89970" />
+    <element xsi:type="archimate:Principle" name="Least Privilege / Zero Trust" id="id-7067ef4a1379447a9817bf52a815eb57" />
+    <element xsi:type="archimate:Principle" name="Infrastructure as Code" id="id-0a8c0c507a024dccba7bd10d2f4390f3" />
+    <element xsi:type="archimate:Assessment" name="Legacy-система деканата не интегрирована" id="id-555405a96044418898614550a3227cca" />
+    <element xsi:type="archimate:Assessment" name="GAP-01: нет landing zone и сегментации сети" id="id-e0843699c25840b6b42404e0abefeb3c" />
+    <element xsi:type="archimate:Assessment" name="GAP-02: нет интеграции с legacy-деканатом" id="id-7eff38ac7095469684024c7ee6df312e" />
+    <element xsi:type="archimate:Assessment" name="GAP-03: нет SIEM и непрерывного ИБ-мониторинга" id="id-7480039078a44b5b8ebf7777ea4f759d" />
+    <element xsi:type="archimate:Assessment" name="GAP-04: нет DR и проверенного восстановления" id="id-527a8a83eb8a42d28377a7cde4453508" />
+    <element xsi:type="archimate:Assessment" name="GAP-05: нет SSO/MFA" id="id-282a94e6925543459773b35ba90ccfad" />
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-f818b2e9b47e486cbd58988f34ee40d4" type="implementation_migration">
+    <element xsi:type="archimate:Plateau" name="As-Is" id="id-fbfe7e2e4970483380dcc4c227c15003" />
+    <element xsi:type="archimate:Plateau" name="To-Be" id="id-1dbb28fd10dc44d1a87ce3a998293d90" />
+    <element xsi:type="archimate:WorkPackage" name="WP1: Landing zone и сеть" id="id-40acd6518dd14783b407021369cf42d2" />
+    <element xsi:type="archimate:WorkPackage" name="WP2: IAM / SSO / MFA" id="id-ac39f8b1fdc944bb8360c406015f097c" />
+    <element xsi:type="archimate:WorkPackage" name="WP3: LMS на Rails (референс Canvas LMS)" id="id-00de78a53c014868be70c33c05918927" />
+    <element xsi:type="archimate:WorkPackage" name="WP4: Интеграция с деканатом" id="id-2c562841ff4749b899e14aecd806cc99" />
+    <element xsi:type="archimate:WorkPackage" name="WP5: Миграция данных" id="id-43921e877f0a4537a30568025322763f" />
+    <element xsi:type="archimate:WorkPackage" name="WP6: ИБ и соответствие" id="id-01179f7b3d6a410fb80eeadcfe9ee19b" />
+    <element xsi:type="archimate:WorkPackage" name="WP7: CI/CD и observability" id="id-85661fe8df9a495d87ab4efd680ee4d0" />
+    <element xsi:type="archimate:WorkPackage" name="WP8: Пилот и обучение" id="id-a25d26f6bb3e472db29d71e708549854" />
+    <element xsi:type="archimate:WorkPackage" name="WP9: Rollout и DR" id="id-eda6ed0ac36f49e590d001254e4a0713" />
+    <element xsi:type="archimate:WorkPackage" name="WP10: Эксплуатация" id="id-d95ac7213d7b4745a119c787a6cde4ee" />
+    <element xsi:type="archimate:Deliverable" name="To-Be архитектура" id="id-7de37f6e20714e6db08dd5f8b1fb51d3" />
+    <element xsi:type="archimate:Deliverable" name="Gap-анализ" id="id-71aa185c03074e1e857aab4c252696e3" />
+    <element xsi:type="archimate:Deliverable" name="Roadmap и бюджет" id="id-d2e1482a1e0f4cfcbd17d80f5f5fdf76" />
+    <element xsi:type="archimate:Deliverable" name="Реестр рисков" id="id-de0f569a97244bf5bf7e3fbb5d06f210" />
+    <element xsi:type="archimate:Deliverable" name="Отчёт о соответствии СБ" id="id-67cfdb9de34c416eb8e2d944b99c8013" />
+    <element xsi:type="archimate:Deliverable" name="DR-план и результаты теста" id="id-db56cc3eab944137acea0d3d8b0b3579" />
+  </folder>
+  <folder name="Other" id="id-49a3a49bc0b944c2bc88721f8515106f" type="other" />
+  <folder name="Views" id="id-7265cb00d71c4256922548b872fff7bf" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="To-Be — Контекст, приложения и сервисы" id="id-2654b6d802ef49ee96972636d2b4ff41" viewpoint="layered">
+      <child xsi:type="archimate:Group" id="id-5bb22fa66a034f158fac01387db993d5" name="Пользователи" textAlignment="1"><bounds x="20" y="20" width="900" height="140" /><child xsi:type="archimate:DiagramObject" id="obj-0-B-ACT-STUDENT" archimateElement="id-b6f1cf4c055d4e0696d650ae4d21d665"><bounds x="20" y="20" width="260" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-0-B-ACT-TEACHER" archimateElement="id-e5c0f97213b24b3bbbf2305268c54e62"><bounds x="320" y="20" width="260" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-0-B-ACT-DEAN" archimateElement="id-958ab0c684f646cca00fa7536507c918"><bounds x="620" y="20" width="260" height="60" /></child></child><child xsi:type="archimate:Group" id="id-7bd9e204df514d599dbf274f2e5f1a79" name="Приложения" textAlignment="1"><bounds x="20" y="190" width="900" height="140" /><child xsi:type="archimate:DiagramObject" id="obj-0-A-LMS" archimateElement="id-3ae77124d44d4432b5e8be708f4d3b70"><bounds x="20" y="20" width="300" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-0-A-INT" archimateElement="id-c063732e9ada40a29b8f66a7505c5806"><bounds x="360" y="20" width="300" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-0-A-LEG" archimateElement="id-148e789dcf934901bfa0ef81a9f2eda5"><bounds x="700" y="20" width="180" height="60" /></child></child><child xsi:type="archimate:Group" id="id-b3f21c9a8ba04c7abd830f5add60ce99" name="Данные" textAlignment="1"><bounds x="20" y="360" width="900" height="140" /><child xsi:type="archimate:DiagramObject" id="obj-0-A-DATA-CONTENT" archimateElement="id-3d207ae30ff047c4a964958740a96b6b"><bounds x="20" y="20" width="300" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-0-A-DATA-ACAD" archimateElement="id-230b7280c6164dbea5edbef09c297dce"><bounds x="360" y="20" width="300" height="60" /></child></child><child xsi:type="archimate:Group" id="id-f53439c1fb6445b1b2989f67de1ce1ce" name="Цели" textAlignment="1"><bounds x="20" y="530" width="900" height="140" /><child xsi:type="archimate:DiagramObject" id="obj-0-M-GOAL-AVAIL" archimateElement="id-fc159750bb314c68b2e45fd3ea30c179"><bounds x="20" y="20" width="380" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-0-M-GOAL-SEC" archimateElement="id-586fb4be0be64ecf944ccf1f412c5c0e"><bounds x="440" y="20" width="440" height="60" /></child></child></element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="To-Be — Инфраструктура, СБ и эксплуатация" id="id-f2835320d3af466fa30cefe97aa1240c" viewpoint="layered">
+      <child xsi:type="archimate:Group" id="id-852fd3d03e784189853c74bbddddbf0c" name="Периметр (DMZ)" textAlignment="1"><bounds x="20" y="20" width="900" height="130" /><child xsi:type="archimate:DiagramObject" id="obj-1-T-WAF" archimateElement="id-88edccb6581740778c19535864394f77"><bounds x="20" y="20" width="300" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-1-T-ALB" archimateElement="id-a381b2fdeca24881af998b0a0bb6b59f"><bounds x="360" y="20" width="320" height="60" /></child></child><child xsi:type="archimate:Group" id="id-8102e2d05c6a4237a769bac0184e93e5" name="Приложения" textAlignment="1"><bounds x="20" y="180" width="900" height="130" /><child xsi:type="archimate:DiagramObject" id="obj-1-T-K8S" archimateElement="id-5c2e9b13cdd04f599366062c6d70a7cb"><bounds x="20" y="20" width="400" height="60" /></child></child><child xsi:type="archimate:Group" id="id-53e6159971094620bf0107c5da354d5b" name="Данные" textAlignment="1"><bounds x="20" y="340" width="900" height="130" /><child xsi:type="archimate:DiagramObject" id="obj-1-T-PG" archimateElement="id-d33ea47ccdd94b1e8e592c182611d389"><bounds x="20" y="20" width="360" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-1-T-S3" archimateElement="id-2be01d5614cb4a8fbb603d75abba5229"><bounds x="420" y="20" width="300" height="60" /></child></child><child xsi:type="archimate:Group" id="id-a668837b6f4a485e82ae9cd5dc13496c" name="Управление и ИБ" textAlignment="1"><bounds x="20" y="500" width="900" height="210" /><child xsi:type="archimate:DiagramObject" id="obj-1-T-IDP" archimateElement="id-45abc58fe93a427e9e7836020a7b0bdb"><bounds x="20" y="20" width="260" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-1-T-SIEM" archimateElement="id-9bf5c0c20c9c4c58ab74e652850de227"><bounds x="320" y="20" width="260" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-1-T-KMS" archimateElement="id-b4d874f3ab7040eea29045e496ebf4ea"><bounds x="20" y="110" width="260" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-1-T-BACKUP" archimateElement="id-110b9d22f2364bc5bf44b2211050a284"><bounds x="320" y="110" width="340" height="60" /></child></child></element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="To-Be — Дорожная карта (TOGAF ADM)" id="id-d1a66a79ec77405f83e5a7cba9593821" viewpoint="layered">
+      <child xsi:type="archimate:Group" id="id-3aed8522e0f24b8da8d974c2f07f0473" name="Плато" textAlignment="1"><bounds x="20" y="20" width="900" height="130" /><child xsi:type="archimate:DiagramObject" id="obj-2-IMP-ASIS" archimateElement="id-fbfe7e2e4970483380dcc4c227c15003"><bounds x="20" y="20" width="260" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-2-IMP-TOBE" archimateElement="id-1dbb28fd10dc44d1a87ce3a998293d90"><bounds x="320" y="20" width="260" height="60" /></child></child><child xsi:type="archimate:Group" id="id-36a98d1e720449c19a085b07aea4d0d9" name="Ключевые волны" textAlignment="1"><bounds x="20" y="180" width="900" height="210" /><child xsi:type="archimate:DiagramObject" id="obj-2-WP-1" archimateElement="id-40acd6518dd14783b407021369cf42d2"><bounds x="20" y="20" width="280" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-2-WP-3" archimateElement="id-00de78a53c014868be70c33c05918927"><bounds x="340" y="20" width="280" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-2-WP-4" archimateElement="id-2c562841ff4749b899e14aecd806cc99"><bounds x="660" y="20" width="220" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-2-WP-6" archimateElement="id-01179f7b3d6a410fb80eeadcfe9ee19b"><bounds x="20" y="110" width="280" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-2-WP-9" archimateElement="id-eda6ed0ac36f49e590d001254e4a0713"><bounds x="340" y="110" width="280" height="60" /></child></child><child xsi:type="archimate:Group" id="id-9757ef5cf33b496cbe76bf9a3e234185" name="Результаты" textAlignment="1"><bounds x="20" y="420" width="900" height="130" /><child xsi:type="archimate:DiagramObject" id="obj-2-DEL-1" archimateElement="id-7de37f6e20714e6db08dd5f8b1fb51d3"><bounds x="20" y="20" width="280" height="60" /></child><child xsi:type="archimate:DiagramObject" id="obj-2-DEL-3" archimateElement="id-d2e1482a1e0f4cfcbd17d80f5f5fdf76"><bounds x="340" y="20" width="280" height="60" /></child></child></element>
+  </folder>
+</archimate:model>

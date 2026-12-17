@@ -1,0 +1,55 @@
+@startuml ToBe_Security_Zones
+!pragma layout smetana
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #808080
+}
+skinparam component {
+  BackgroundColor #D9E2F3
+  BorderColor #2E75B6
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+
+actor "Пользователи" as User
+rectangle "Периметр" as Z1 #FCE4D6 {
+  node "CDN и WAF" as EDGE
+  node "Балансировщик" as LB
+}
+rectangle "Приложения" as Z2 #D9E2F3 {
+  node "Kubernetes" as K8S
+  component "LMS" as LMS
+}
+rectangle "Данные" as Z3 #E2EFDA {
+  database "PostgreSQL" as PG
+  node "Файлы (S3)" as S3
+}
+rectangle "Управление и ИБ" as Z4 #EDE7F6 {
+  node "Единый вход" as IDP
+  node "SIEM" as SIEM
+  node "Резервные копии" as BCK
+}
+
+User --> EDGE : HTTPS
+EDGE --> LB
+LB --> K8S
+K8S --> PG
+K8S --> S3
+K8S --> IDP
+K8S --> SIEM
+BCK --> PG
+
+note bottom of Z3
+  Шифрование данных
+  Копии 3-2-1
+end note
+note bottom of Z4
+  Второй фактор
+  Роли и аудит
+end note
+@enduml

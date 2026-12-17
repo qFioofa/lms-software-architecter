@@ -1,0 +1,56 @@
+@startuml ToBe_Deployment
+!pragma layout smetana
+skinparam defaultFontName "DejaVu Sans"
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam node {
+  BackgroundColor #F2F6FC
+  BorderColor #2E75B6
+  FontColor #1F3864
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+skinparam component {
+  BackgroundColor #D9E2F3
+  BorderColor #2E75B6
+}
+skinparam cloud {
+  BackgroundColor #FFFFFF
+  BorderColor #808080
+}
+
+actor "Пользователи" as User
+cloud "Интернет" as Internet {
+  node "CDN и защита" as Edge
+}
+node "Yandex Cloud · ru-central1 (РФ)" as Cloud {
+  node "Балансировщик" as LB
+  node "Kubernetes" as K8S {
+    component "LMS на Rails" as LMS
+    component "Обмен с деканатом" as INT
+  }
+  database "PostgreSQL" as PG
+  node "Файлы (S3)" as S3
+  node "Единый вход" as IDP
+  node "Безопасность и мониторинг" as SEC
+}
+node "Деканат (старая система)" as LEGACY
+
+User --> Edge : HTTPS
+Edge --> LB
+LB --> K8S
+K8S --> PG
+K8S --> S3
+K8S --> IDP
+K8S --> SEC
+INT --> LEGACY
+
+note right of Cloud
+  Данные в России
+  Три зоны доступности
+  Копии и восстановление
+end note
+@enduml
