@@ -1,0 +1,60 @@
+@startuml
+' ToBe_App_Integration_Async
+' intent: appendix
+' decomposition: подсхема к ToBe_App_Integration.puml — асинхронные потоки и интеграция с деканатом; протоколы — ToBe_App_Integration_Sync.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура (A-*, T-*), 02_Gap-анализ
+!pragma layout smetana
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam ArrowColor #34495E
+skinparam ArrowFontSize 12
+skinparam component {
+  BackgroundColor #D9E2F3
+  BorderColor #2E75B6
+  FontColor #1F3864
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #808080
+}
+
+title Асинхронные потоки и интеграция с деканатом — To-Be
+
+package "Прикладной слой" as APPS #F2F6FC {
+  component "LMS на Rails (A-LMS)" as LMS
+  component "Адаптер A-ACL" as ACL
+  component "Keycloak (IdP)" as IDP
+  component "Почта" as MAIL
+  component "Service Desk" as ITSM
+  component "Аналитика A-BI" as BI
+}
+
+node "Внешние системы" as EXT {
+  component "Деканат (legacy)" as LEG
+}
+
+node "SIEM" as SIEM
+database "PostgreSQL read-replica" as PGR
+
+LMS ..> ACL : события · outbox
+ACL ..> LEG : батч: контингент 02:00 · инкремент 15 мин
+LEG ..> ACL : выгрузка · CSV/XML + SHA-256
+LEG <..> ACL : SFTP/REST
+LMS ..> MAIL : SMTP/TLS
+LMS ..> SIEM : Syslog/TLS
+LMS ..> SIEM : аудит и метрики
+ACL ..> SIEM : Syslog/TLS
+IDP ..> SIEM : события входа
+LMS ..> ITSM : webhook
+LMS ..> BI : витрины (Parquet)
+LMS ..> PGR : репликация
+@enduml

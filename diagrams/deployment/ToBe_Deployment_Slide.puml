@@ -1,0 +1,47 @@
+@startuml
+' ToBe_Deployment_Slide
+' intent: slide
+' decomposition: слайд главной — ToBe_Deployment.puml; подсхемы — ToBe_Deployment_Network.puml, ToBe_Deployment_DR.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · 01_Целевая_архитектура, 06_Требования_СБ
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam nodesep 18
+skinparam ranksep 30
+skinparam node {
+  BackgroundColor #F2F6FC
+  BorderColor #2E75B6
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+
+title To-Be: размещение · Yandex Cloud ru-central1 (РФ) · зоны A/B/D
+
+actor "Пользователи" as U
+
+node "Yandex Cloud · ru-central1 (РФ)" as YC {
+  node "Периметр\nCDN · WAF · ALB" as PERIM
+  node "Зона A\nworkers · PostgreSQL\nPRIMARY · Valkey" as ZA
+  node "Зона B\nworkers · PostgreSQL\nREPLICA · Valkey" as ZB
+  node "Зона D\nKubernetes\ncontrol plane" as ZD
+  node "Данные\nS3 · Cloud Backup" as DATA
+  node "Управление и ИБ\nKeycloak · Bastion\nSIEM · Vault · KMS" as SEC
+}
+
+node "Деканат (legacy)" as LEGACY
+
+U --> PERIM : HTTPS
+PERIM --> ZA
+PERIM --> ZB
+PERIM --> ZD
+ZA -[#C0392B,thickness=3]-> DATA : ПДн
+ZB -[#C0392B,thickness=2]-> DATA : ПДн
+ZA -[#C0392B,thickness=2]-> ZB : sync
+ZA --> SEC : OIDC
+ZA --> LEGACY : ГОСТ TLS
+@enduml

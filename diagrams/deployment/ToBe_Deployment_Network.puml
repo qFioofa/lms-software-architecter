@@ -1,0 +1,97 @@
+@startuml
+' ToBe_Deployment_Network
+' intent: appendix
+' decomposition: подсхема главной — ToBe_Deployment.puml (сеть: подсети, порты, доступы)
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура, 06_Требования_СБ
+!pragma layout smetana
+top to bottom direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam nodesep 10
+skinparam ranksep 18
+skinparam padding 4
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #7F7F7F
+  FontColor #1F3864
+  FontStyle bold
+}
+skinparam node {
+  BackgroundColor #F2F6FC
+  BorderColor #2E75B6
+  FontColor #1F3864
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+
+title To-Be · сеть · VPC 10.10.0.0/16 · подсети и доступы
+
+rectangle "VPC 10.10.0.0/16" as VPC {
+
+  rectangle "security groups: deny all → allow 443" as SG #F2F2F2
+
+  rectangle "DMZ 10.10.1.0/24" as DMZ {
+    node "ALB" as ALB
+  }
+
+  rectangle "AZ A 10.10.10.0/22" as AZA {
+    node "workers" as WA
+    database "PostgreSQL" as PG
+    node "Valkey" as VK
+    rectangle "egress allowlist" as EGR #F2F2F2
+  }
+
+  rectangle "AZ B 10.10.20.0/22" as AZB {
+    node "workers" as WB
+    database "PostgreSQL" as PGR
+    node "Valkey" as VK2
+  }
+
+  rectangle "AZ D 10.10.30.0/22" as AZD {
+    node "Kubernetes control plane" as CP
+    node "workers" as WD
+  }
+
+  rectangle "Данные 10.10.40.0/24" as DATA {
+    node "S3" as S3
+    node "Backup" as BCK
+  }
+
+  rectangle "Управление 10.10.50.0/24" as MGMT {
+    node "Bastion" as BASTION
+    node "Keycloak" as IDP
+    node "Vault" as VLT
+    node "KMS" as KMS
+    node "CI/CD" as CICD
+    node "SIEM" as SIEM
+  }
+
+  node "NAT" as NAT
+
+  DMZ -[hidden]- AZA
+  AZA -[hidden]- AZB
+  AZB -[hidden]- AZD
+  DATA -[hidden]- MGMT
+}
+
+ALB --> WA : HTTPS 443
+ALB --> WB : HTTPS 443
+WA --> PG : 5432 / TLS
+WB --> PGR : 5432 / TLS
+WA --> VK : 6379 / TLS
+WB --> VK2 : 6379 / TLS
+WA --> S3 : HTTPS 443
+WA --> VLT : 8200 / TLS
+WA --> IDP : HTTPS 443
+WA --> SIEM : 6514 / Syslog TLS
+WB --> SIEM : 6514 / Syslog TLS
+WA --> CP : 6443 / TLS
+BASTION --> WA : SSH 22
+WA -[hidden]- EGR
+WA -[hidden]-> NAT
+@enduml

@@ -1,11 +1,22 @@
-@startuml ToBe_Security_Zones
+@startuml
+' ToBe_Security_Zones
+' intent: appendix
+' decomposition: главная схема; детали — ToBe_Security_Zones_Trust.puml (границы доверия), ToBe_Security_Zones_Flows.puml (потоки ПДн и шифрование), слайд — ToBe_Security_Zones_Slide.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · лист 06_Требования_СБ
 !pragma layout smetana
 skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
 skinparam shadowing false
 skinparam roundcorner 8
+skinparam nodesep 20
+skinparam ranksep 24
 skinparam rectangle {
+  BorderColor #6B6B6B
+  FontStyle bold
+}
+skinparam node {
   BackgroundColor #FFFFFF
-  BorderColor #808080
+  BorderColor #8C8C8C
 }
 skinparam component {
   BackgroundColor #D9E2F3
@@ -16,40 +27,61 @@ skinparam database {
   BorderColor #548235
 }
 
-actor "Пользователи" as User
-rectangle "Периметр" as Z1 #FCE4D6 {
-  node "CDN и WAF" as EDGE
-  node "Балансировщик" as LB
+title To-Be · зоны безопасности
+
+rectangle "0 · Интернет" as Z0 #FFFFFF {
+  node "Пользователи" as USERS
 }
-rectangle "Приложения" as Z2 #D9E2F3 {
-  node "Kubernetes" as K8S
-  component "LMS" as LMS
+
+rectangle "1 · Периметр (DMZ)" as Z1 #FCE4D6 {
+  node "CDN" as CDN
+  node "WAF" as WAF
+  node "ALB" as ALB
 }
-rectangle "Данные" as Z3 #E2EFDA {
+
+rectangle "2 · Приложения" as Z2 #D9E2F3 {
+  node "Kubernetes" as K8S {
+    component "Ingress" as INGRESS
+    component "LMS" as LMS
+    component "API Gateway" as GW
+  }
+}
+
+rectangle "3 · Данные" as Z3 #E2EFDA {
   database "PostgreSQL" as PG
-  node "Файлы (S3)" as S3
+  database "Valkey" as REDIS
+  node "S3" as S3
 }
-rectangle "Управление и ИБ" as Z4 #EDE7F6 {
-  node "Единый вход" as IDP
+
+rectangle "4 · Управление и ИБ" as Z4 #EDE7F6 {
+  node "Keycloak" as IDP
+  node "Bastion" as BASTION
+  node "Vault · KMS" as VAULT
   node "SIEM" as SIEM
-  node "Резервные копии" as BCK
+  node "Monitoring" as MON
+  node "CI/CD" as CICD
 }
 
-User --> EDGE : HTTPS
-EDGE --> LB
-LB --> K8S
-K8S --> PG
-K8S --> S3
-K8S --> IDP
-K8S --> SIEM
-BCK --> PG
+rectangle "5 · Резервные копии" as Z5 #FFF2CC {
+  node "Cloud Backup" as BACKUP
+  node "WORM" as WORM
+}
 
-note bottom of Z3
-  Шифрование данных
-  Копии 3-2-1
-end note
-note bottom of Z4
-  Второй фактор
-  Роли и аудит
-end note
+rectangle "6 · Сеть университета (legacy)" as Z6 #F2F2F2 {
+  node "Деканат (legacy)" as LEGACY
+  node "ГОСТ TLS" as GOST
+}
+
+USERS --> CDN
+CDN --> WAF
+WAF --> ALB
+ALB --> INGRESS
+INGRESS --> LMS
+LMS -[#C0392B,thickness=3]-> PG : ПДн
+LMS -[#C0392B,thickness=3]-> S3 : ПДн
+LMS --> IDP
+PG --> BACKUP
+S3 --> BACKUP
+LMS --> SIEM
+GW --> LEGACY : ГОСТ TLS
 @enduml

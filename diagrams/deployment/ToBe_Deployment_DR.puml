@@ -1,0 +1,63 @@
+@startuml
+' ToBe_Deployment_DR
+' intent: appendix
+' decomposition: подсхема главной — ToBe_Deployment.puml (отказоустойчивость и восстановление)
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура, 06_Требования_СБ
+!pragma layout smetana
+top to bottom direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam nodesep 14
+skinparam ranksep 22
+skinparam padding 5
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #7F7F7F
+  FontColor #1F3864
+  FontStyle bold
+}
+skinparam node {
+  BackgroundColor #F2F6FC
+  BorderColor #2E75B6
+  FontColor #1F3864
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+
+title To-Be · отказоустойчивость и восстановление
+
+rectangle "A / B / D" as ZONES {
+  rectangle "Зона A" as AZA {
+    database "PostgreSQL PRIMARY" as PG
+    node "Valkey" as VK
+  }
+  rectangle "Зона B" as AZB {
+    database "PostgreSQL SYNC REPLICA" as PGR
+    node "Valkey" as VK2
+  }
+  rectangle "Зона D" as AZD {
+    node "Kubernetes control plane" as CP
+  }
+}
+
+node "Cloud Backup · 3-2-1" as BCK
+node "S3" as S3
+node "WORM · неизменяемая копия" as WORM
+rectangle "RPO ≤ 1 ч" as RPO
+rectangle "RTO ≤ 4 ч" as RTO
+rectangle "SLO 99,9 %" as SLO
+
+PG --> PGR : sync
+PG --> BCK : PITR
+S3 --> BCK
+BCK --> WORM
+
+RPO -[hidden]- RTO
+RTO -[hidden]- SLO
+BCK -[hidden]- RPO
+@enduml

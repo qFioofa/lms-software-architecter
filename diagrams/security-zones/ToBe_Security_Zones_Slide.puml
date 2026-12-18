@@ -1,0 +1,62 @@
+@startuml
+' ToBe_Security_Zones_Slide
+' intent: slide
+' decomposition: слайд-версия главной схемы ToBe_Security_Zones.puml; детали — ToBe_Security_Zones_Trust.puml, ToBe_Security_Zones_Flows.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · лист 06_Требования_СБ
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam nodesep 14
+skinparam ranksep 24
+skinparam rectangle {
+  BorderColor #6B6B6B
+  FontStyle bold
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #8C8C8C
+}
+
+title To-Be · зоны безопасности и потоки ПДн
+
+actor "Пользователи" as U
+
+rectangle "1 · Периметр (DMZ)" as Z1 #FCE4D6 {
+  node "WAF + ALB" as WAF
+}
+
+rectangle "2 · Приложения" as Z2 #D9E2F3 {
+  node "Kubernetes\nLMS · API GW" as K8S
+}
+
+rectangle "3 · Данные" as Z3 #E2EFDA {
+  database "PostgreSQL" as PG
+  node "S3 · Valkey" as S3
+}
+
+rectangle "4 · Управление и ИБ" as Z4 #EDE7F6 {
+  node "Keycloak · MFA\nBastion · Vault" as IDP
+  node "SIEM · Audit" as SIEM
+}
+
+rectangle "5 · Копии" as Z5 #FFF2CC {
+  node "Cloud Backup\nWORM" as BACKUP
+}
+
+rectangle "6 · Сеть вуза" as Z6 #F2F2F2 {
+  node "Деканат (legacy)" as LEGACY
+}
+
+U --> WAF : HTTPS 443
+WAF --> K8S : HTTPS 443
+K8S -[#C0392B,thickness=3]-> PG : ПДн
+K8S -[#C0392B,thickness=3]-> S3 : ПДн
+K8S --> IDP : OIDC/SAML
+K8S --> SIEM : Syslog/TLS
+PG --> BACKUP : копии
+S3 --> BACKUP
+K8S --> LEGACY : ГОСТ TLS
+@enduml

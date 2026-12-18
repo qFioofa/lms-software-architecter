@@ -1,9 +1,23 @@
-@startuml ToBe_Deployment
+@startuml
+' ToBe_Deployment
+' intent: appendix
+' decomposition: главная — ToBe_Deployment.puml; подсхемы — ToBe_Deployment_Network.puml (сеть: подсети, порты, доступы), ToBe_Deployment_DR.puml (отказоустойчивость и восстановление); слайд — ToBe_Deployment_Slide.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура, 06_Требования_СБ
 !pragma layout smetana
 skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
 skinparam linetype ortho
 skinparam shadowing false
-skinparam roundcorner 8
+skinparam roundcorner 6
+skinparam nodesep 10
+skinparam ranksep 18
+skinparam padding 4
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #7F7F7F
+  FontColor #1F3864
+  FontStyle bold
+}
 skinparam node {
   BackgroundColor #F2F6FC
   BorderColor #2E75B6
@@ -13,44 +27,83 @@ skinparam database {
   BackgroundColor #E2EFDA
   BorderColor #548235
 }
-skinparam component {
-  BackgroundColor #D9E2F3
-  BorderColor #2E75B6
-}
 skinparam cloud {
   BackgroundColor #FFFFFF
   BorderColor #808080
 }
 
+title To-Be · размещение · Yandex Cloud ru-central1 · зоны A / B / D
+
 actor "Пользователи" as User
-cloud "Интернет" as Internet {
-  node "CDN и защита" as Edge
-}
-node "Yandex Cloud · ru-central1 (РФ)" as Cloud {
-  node "Балансировщик" as LB
-  node "Kubernetes" as K8S {
-    component "LMS на Rails" as LMS
-    component "Обмен с деканатом" as INT
+
+node "Yandex Cloud · ru-central1" as YC {
+
+  rectangle "Периметр" as EDGE {
+    node "CDN" as CDN
+    node "WAF" as WAF
+    node "ALB" as ALB
   }
-  database "PostgreSQL" as PG
-  node "Файлы (S3)" as S3
-  node "Единый вход" as IDP
-  node "Безопасность и мониторинг" as SEC
+
+  rectangle "Зона A" as AZA {
+    node "worker-1/2" as WA
+    database "PostgreSQL PRIMARY" as PGP
+    node "Valkey" as VA1
+  }
+
+  rectangle "Зона B" as AZB {
+    node "worker-3/4" as WB
+    database "PostgreSQL REPLICA" as PGR
+    node "Valkey" as VA2
+  }
+
+  rectangle "Зона D" as AZD {
+    node "Kubernetes control plane" as CP
+    node "worker-5" as WD
+  }
+
+  rectangle "Данные" as DATA {
+    node "S3" as S3
+    node "Cloud Backup" as BACKUP
+  }
+
+  rectangle "Управление и ИБ" as MGMT {
+    node "Bastion" as BASTION
+    node "Keycloak" as IDP
+    node "Vault · KMS" as VAULT
+    node "CI/CD" as CICD
+    node "Monitoring" as MON
+    node "SIEM" as SIEM
+  }
 }
-node "Деканат (старая система)" as LEGACY
 
-User --> Edge : HTTPS
-Edge --> LB
-LB --> K8S
-K8S --> PG
-K8S --> S3
-K8S --> IDP
-K8S --> SEC
-INT --> LEGACY
+node "Деканат (legacy)" as LEGACY
 
-note right of Cloud
-  Данные в России
-  Три зоны доступности
-  Копии и восстановление
-end note
+User --> CDN
+CDN --> WAF
+WAF --> ALB
+ALB --> WA
+ALB --> WB
+ALB --> WD
+
+WA --> PGP
+WB --> PGR
+PGP --> PGR : sync
+
+WA --> S3
+WB --> S3
+
+BACKUP --> PGP
+BACKUP --> S3
+
+WA --> LEGACY : ГОСТ TLS
+WB --> LEGACY : ГОСТ TLS
+
+WA --> IDP
+WB --> IDP
+WA --> SIEM
+WB --> SIEM
+
+AZA -[hidden]- AZB
+AZB -[hidden]- AZD
+DATA -[hidden]- AZA
 @enduml

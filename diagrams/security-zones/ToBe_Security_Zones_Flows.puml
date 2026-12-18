@@ -1,0 +1,47 @@
+@startuml
+' ToBe_Security_Zones_Flows
+' intent: appendix
+' подсхема к ToBe_Security_Zones.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · лист 06_Требования_СБ
+!pragma layout smetana
+top to bottom direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #8C8C8C
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+
+title To-Be · потоки ПДн и шифрование
+
+node "LMS" as LMS #D9E2F3
+database "PostgreSQL" as PG
+node "S3" as S3
+node "API Gateway" as GW
+node "Keycloak" as KEYCLOAK
+node "SIEM" as SIEM
+node "KMS" as KMS
+node "Cloud Backup" as BACKUP #FFF2CC
+node "WORM" as WORM #FFF2CC
+node "Деканат (legacy)" as LEGACY #F2F2F2
+
+LMS -[#C0392B,thickness=3]-> PG : ПДн · JDBC/TLS
+LMS -[#C0392B,thickness=3]-> S3 : ПДн · S3 API/TLS
+LMS --> KEYCLOAK : OIDC/SAML
+LMS --> SIEM : Syslog/TLS
+PG --> BACKUP : копии
+S3 --> BACKUP : копии
+BACKUP --> WORM : WORM
+GW --> LEGACY : ГОСТ TLS
+KMS --> PG : шифрование
+KMS --> S3 : шифрование
+KMS --> BACKUP : шифрование
+@enduml

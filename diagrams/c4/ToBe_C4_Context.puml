@@ -1,0 +1,37 @@
+@startuml
+' ToBe_C4_Context
+' intent: appendix
+' decomposition: главная L1 — ToBe_C4_Context.puml; слайд — ToBe_C4_Context_Slide.puml; подсхема L2 — ToBe_C4_Container.puml
+' C4 L1 — System Context: LMS университета (To-Be): 6 ролей, 6 внешних систем, 13 связей.
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура, 02_Gap-анализ
+!include <C4/C4_Context>
+title C4 L1 — System Context: LMS университета (To-Be)
+
+Person(student, "Студент", "Учится, сдаёт задания")
+Person(teacher, "Преподаватель", "Ведёт курс, оценивает")
+Person(dean, "Сотрудник деканата", "Ведёт академические записи")
+Person(methodist, "Методист", "Проверяет качество курсов")
+Person(sec, "Сотрудник ИТ/ИБ", "Эксплуатация, доступы, аудит")
+Person(admin, "Администратор LMS", "Курсы, роли, справочники")
+
+System(lms, "LMS университета", "Курсы, задания, оценивание, уведомления")
+
+System_Ext(dean_legacy, "Система деканата (legacy)", "Академические записи, контингент")
+System_Ext(idp, "ЕСИА / локальный IdP (Keycloak)", "Единый вход, MFA, роли")
+System_Ext(mail, "Почта и уведомления", "SMTP relay / рассылки")
+System_Ext(cloud, "Облачные сервисы (Yandex Cloud)", "S3, CDN, KMS, Monitoring")
+System_Ext(itsm, "Service Desk (ITSM)", "Заявки, инциденты, SLA")
+
+Rel(student, lms, "Учится и сдаёт задания", "HTTPS 443")
+Rel(teacher, lms, "Ведёт курс, оценивает", "HTTPS 443")
+Rel(dean, lms, "Сверяет записи", "HTTPS 443")
+Rel(methodist, lms, "Проверяет курс", "HTTPS 443")
+Rel(sec, lms, "Администрирует, читает аудит", "HTTPS 443")
+Rel(admin, lms, "Настраивает курсы и роли", "HTTPS 443")
+Rel(student, idp, "Вход по SSO", "OIDC / SAML 2.0")
+Rel(lms, idp, "Аутентификация и роли", "OIDC / SAML 2.0")
+Rel(lms, dean_legacy, "Обменивается записями", "SFTP / API")
+Rel(lms, mail, "Отправляет письма", "SMTP / HTTPS")
+Rel(lms, cloud, "Файлы, копии, метрики", "S3 API / HTTPS")
+Rel(lms, itsm, "Регистрирует инциденты", "HTTPS API / webhook")
+@enduml

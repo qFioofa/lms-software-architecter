@@ -1,25 +1,78 @@
-@startgantt ToBe_Roadmap
+@startgantt
+' ToBe_Roadmap
+' intent: appendix
+' decomposition: детальная — ToBe_Roadmap.puml; слайд (5 фаз) — ToBe_Roadmap_5phases.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · лист 03_Roadmap_TOGAF
 skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
 skinparam shadowing false
 Project starts 2026-12-01
+printscale quarterly
 
-[Подготовка] lasts 2 months
-[Проектирование] starts at [Подготовка]'s end and lasts 6 months
-[Внедрение] starts at [Проектирование]'s end and lasts 9 months
-[Запуск] starts at [Внедрение]'s end and lasts 1 month
-[Эксплуатация] starts at [Запуск]'s end and lasts 18 months
+title To-Be Roadmap · TOGAF ADM + волны · 36 мес · 50,0 млн ₽
 
-[Подготовка] is colored in #BF8F00
-[Проектирование] is colored in #548235
-[Внедрение] is colored in #2E75B6
-[Запуск] is colored in #C00000
-[Эксплуатация] is colored in #7F7F7F
+' ---------- Фазы ADM: Preliminary .. Phase F ----------
+[Preliminary · M0–M1] starts 2026-12-01 and ends 2026-12-31
+[Phase A · M1–M2] starts 2027-01-01 and ends 2027-02-01
+[Phase B · M1–M3] starts 2027-01-01 and ends 2027-03-01
+[Phase C · M2–M5] starts 2027-02-01 and ends 2027-05-01
+[Phase D · M4–M6] starts 2027-04-01 and ends 2027-06-01
+[Phase E · M5–M7] starts 2027-05-01 and ends 2027-07-01
+[Phase F · M6–M8] starts 2027-06-01 and ends 2027-08-01
 
-note bottom
-  Ключевые точки
-  Архитектура и бюджет согласованы
-  Площадка и LMS готовы
-  Пилот и аудит пройдены
-  Запуск и восстановление проверены
-end note
+' ---------- Phase G: волны внедрения ----------
+[Wave 1 · Landing zone · M7–M10] starts 2027-07-01 and ends 2027-10-01
+[Wave 2 · LMS core · M9–M12] starts 2027-09-01 and ends 2027-12-01
+[Wave 3 · Интеграция и данные · M11–M14] starts 2027-11-01 and ends 2028-02-01
+[Wave 4 · ИБ и пилот · M13–M16] starts 2028-01-01 and ends 2028-04-01
+[Wave 5 · Rollout и DR · M15–M17] starts 2028-03-01 and ends 2028-04-30
+
+' ---------- Phase H, эксплуатация, резерв ----------
+[Phase H · Migration complete · M17–M18] starts 2028-05-01 and ends 2028-05-31
+[Operations · M18–M36] starts 2028-06-01 and ends 2029-11-30
+[Contingency · резерв · M0–M36] starts 2026-12-01 and ends 2029-12-01
+
+' ---------- Зависимости: только пары FS с нулевым лагом ----------
+[Preliminary · M0–M1] -> [Phase A · M1–M2]
+[Wave 5 · Rollout и DR · M15–M17] -> [Phase H · Migration complete · M17–M18]
+[Phase H · Migration complete · M17–M18] -> [Operations · M18–M36]
+
+' ---------- Контрольные точки CG0..CG9 ----------
+[CG0 · M1] happens at 2027-01-01
+[CG1 · M3] happens at 2027-03-01
+[CG2 · M8] happens at 2027-08-01
+[CG3 · M10] happens at 2027-10-01
+[CG4 · M12] happens at 2027-12-01
+[CG5 · M14] happens at 2028-02-01
+[CG6 · M16] happens at 2028-04-01
+[CG7 · M16] happens at 2028-04-01
+[CG8 · M17] happens at 2028-05-01
+[CG9 · M18] happens at 2028-06-01
+
+' ---------- Цвета ----------
+[Preliminary · M0–M1] is colored in #BF8F00
+[Phase A · M1–M2] is colored in #548235
+[Phase B · M1–M3] is colored in #548235
+[Phase C · M2–M5] is colored in #548235
+[Phase D · M4–M6] is colored in #548235
+[Phase E · M5–M7] is colored in #548235
+[Phase F · M6–M8] is colored in #548235
+[Wave 1 · Landing zone · M7–M10] is colored in #2E75B6
+[Wave 2 · LMS core · M9–M12] is colored in #2E75B6
+[Wave 3 · Интеграция и данные · M11–M14] is colored in #2E75B6
+[Wave 4 · ИБ и пилот · M13–M16] is colored in #2E75B6
+[Wave 5 · Rollout и DR · M15–M17] is colored in #2E75B6
+[Phase H · Migration complete · M17–M18] is colored in #C00000
+[Operations · M18–M36] is colored in #7F7F7F
+[Contingency · резерв · M0–M36] is colored in #BF8F00
+[CG0 · M1] is colored in #C00000
+[CG1 · M3] is colored in #C00000
+[CG2 · M8] is colored in #C00000
+[CG3 · M10] is colored in #C00000
+[CG4 · M12] is colored in #C00000
+[CG5 · M14] is colored in #C00000
+[CG6 · M16] is colored in #C00000
+[CG7 · M16] is colored in #C00000
+[CG8 · M17] is colored in #C00000
+[CG9 · M18] is colored in #C00000
 @endgantt

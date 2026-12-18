@@ -1,0 +1,30 @@
+@startuml
+' ToBe_C4_Context_Slide
+' intent: slide
+' decomposition: слайд-версия главной L1 — ToBe_C4_Context.puml; подсхема L2 — ToBe_C4_Container.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура, 02_Gap-анализ
+!include <C4/C4_Context>
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam shadowing false
+title C4 L1 · Контекст LMS университета (To-Be)
+
+Person(student, "Студент, преподаватель", "Курсы, задания, оценки")
+Person(staff, "Деканат, методист, ИТ/ИБ", "Записи, доступы, аудит")
+System(lms, "LMS университета", "Курсы, задания, оценивание")
+
+System_Ext(idp, "ЕСИА / Keycloak (SSO)", "Единый вход, MFA, роли")
+System_Ext(dean, "Система деканата (legacy)", "Контингент, приказы, расписание")
+System_Ext(mail, "Почта и уведомления", "SMTP relay / рассылки")
+System_Ext(cloud, "Yandex Cloud (РФ)", "S3, CDN, KMS, Backup")
+System_Ext(itsm, "Service Desk (ITSM)", "Заявки, инциденты, SLA")
+
+Rel(student, lms, "Учится, сдаёт задания", "HTTPS 443")
+Rel(student, idp, "Вход по SSO", "OIDC / SAML 2.0")
+Rel(staff, lms, "Ведёт курсы, сверяет записи", "HTTPS 443")
+Rel(lms, idp, "Аутентификация, роли", "OIDC / SAML 2.0")
+Rel(lms, dean, "Академические записи", "SFTP / API")
+Rel(lms, mail, "Письма-уведомления", "SMTP / HTTPS")
+Rel(lms, cloud, "Файлы, копии, метрики", "S3 API / HTTPS")
+Rel(lms, itsm, "Инциденты и заявки", "HTTPS API / webhook")
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+' ToBe_C4_Container
+' intent: appendix
+' подсхема к ToBe_C4_Context.puml (L2)
+' C4 L2 — Containers: LMS университета (To-Be): ALB+WAF, Ingress, Rails, воркеры, PostgreSQL, Valkey, S3; внешние системы.
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура, 06_Требования_СБ
+!include <C4/C4_Container>
+title C4 L2 — Containers: LMS университета (To-Be)
+
+Person(user, "Пользователи LMS", "студент, преподаватель, деканат, ИТ/ИБ")
+
+System_Boundary(lms, "LMS университета") {
+  Container(alb, "ALB + WAF", "Yandex Application Load Balancer + Smart Web Security", "WAF, DDoS, TLS-терминация")
+  Container(ingress, "Ingress", "NGINX Ingress, Kubernetes", "Маршрутизация, сертификаты")
+  Container(app, "LMS — веб-приложение", "Ruby on Rails + Puma", "Курсы, задания, оценивание, кабинет")
+  Container(worker, "LMS — фоновые воркеры", "Rails jobs (Solid Queue / Sidekiq)", "Рассылки, отчёты, синхронизация")
+  ContainerDb(db, "PostgreSQL 16 (HA)", "Managed PostgreSQL 16", "Записи, ПДн, журналы, очередь заданий")
+  ContainerDb(cache, "Valkey (HA)", "Managed Valkey", "Сессии, кэш, ограничение частоты")
+  ContainerDb(s3, "Object Storage (S3)", "Yandex Object Storage", "Контент, вложения, резервные копии")
+}
+
+System_Ext(idp, "Keycloak (IdP / SSO)", "Единый вход, MFA, RBAC")
+System_Ext(apigw, "Интеграционная платформа (API Gateway)", "Правила обмена, лимиты, журнал")
+System_Ext(adapter, "Адаптер legacy-деканата", "Трансляция форматов, очередь ошибок")
+System_Ext(dean, "Система деканата (legacy)", "Академические записи, контингент")
+System_Ext(mail, "Почта и уведомления", "SMTP relay / рассылки")
+System_Ext(siem, "MaxPatrol SIEM", "События ИБ, реагирование")
+System_Ext(mon, "Yandex Monitoring", "Метрики, дашборды, алерты")
+
+Rel(user, alb, "Открывает LMS", "HTTPS 443")
+Rel(user, idp, "Вход по SSO", "OIDC / SAML 2.0")
+Rel(alb, ingress, "Проксирует запросы", "HTTP")
+Rel(ingress, app, "Маршрутизирует", "HTTP")
+Rel(app, idp, "Аутентификация, роли", "OIDC / SAML 2.0")
+Rel(app, db, "Читает и пишет", "SQL / TLS")
+Rel(app, cache, "Сессии, кэш", "RESP / TLS")
+Rel(app, s3, "Файлы и ссылки", "S3 API / HTTPS")
+Rel(app, apigw, "Запросы на обмен", "REST / mTLS")
+Rel(worker, db, "Забирает задания", "SQL / TLS")
+Rel(worker, s3, "Выгружает файлы", "S3 API / HTTPS")
+Rel(worker, apigw, "Синхронизация", "REST / mTLS")
+Rel(worker, mail, "Рассылки", "SMTP / HTTPS")
+Rel(apigw, adapter, "Маршрутизирует обмен", "REST / mTLS")
+Rel(adapter, dean, "Обменивается записями", "SFTP / API")
+Rel(app, siem, "События аудита", "Syslog / TLS")
+Rel(alb, mon, "Метрики и health-check", "HTTPS")
+Rel(app, mon, "Метрики и логи", "HTTPS")
+Rel(db, mon, "Метрики СУБД", "HTTPS")
+@enduml

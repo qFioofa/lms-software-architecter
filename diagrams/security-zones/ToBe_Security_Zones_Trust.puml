@@ -1,0 +1,48 @@
+@startuml
+' ToBe_Security_Zones_Trust
+' intent: appendix
+' подсхема к ToBe_Security_Zones.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · лист 06_Требования_СБ
+!pragma layout smetana
+top to bottom direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam nodesep 18
+skinparam ranksep 22
+skinparam rectangle {
+  BorderColor #6B6B6B
+  FontStyle bold
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #8C8C8C
+}
+
+title To-Be · границы доверия T1–T5
+
+rectangle "Интернет" as INET #FFFFFF
+rectangle "T1\nтолько HTTPS 443" as T1 #FCE4D6
+rectangle "DMZ · WAF + ALB" as DMZ #FCE4D6
+rectangle "T2\nпорты только от ALB" as T2 #FCE4D6
+rectangle "Приложения · Kubernetes" as APPS #D9E2F3
+rectangle "T3\nJDBC/TLS · S3 API/TLS" as T3 #FCE4D6
+rectangle "Данные · PostgreSQL · S3" as DATA #E2EFDA
+rectangle "Управление и ИБ" as MGMT #EDE7F6
+rectangle "T4\nBastion + MFA" as T4 #FCE4D6
+rectangle "Сеть университета (legacy)" as LEGACY #F2F2F2
+rectangle "T5\nГОСТ TLS · API Gateway" as T5 #FCE4D6
+
+INET --> T1
+T1 --> DMZ
+DMZ --> T2
+T2 --> APPS
+APPS --> T3
+T3 --> DATA
+MGMT --> T4
+T4 --> APPS
+T4 --> DATA
+APPS --> T5
+T5 --> LEGACY
+@enduml

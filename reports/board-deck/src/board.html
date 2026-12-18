@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>EA Board Deck LMS v1.0</title><style>
+@page { size: 960pt 540pt; margin: 0; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:"DejaVu Sans",sans-serif;color:#1A1A1A;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11.5pt}
+.slide{position:relative;width:960pt;height:540pt;overflow:hidden;page-break-after:always;break-after:page;background:#fff;display:flex;flex-direction:column}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.bar{height:5pt;background:#2E75B6;flex:none}
+.head{padding:11pt 36pt 0 36pt;flex:none}
+h1.title{font-size:21.5pt;line-height:1.14;font-weight:700;color:#1F3864;margin:0}
+.key{font-size:10.8pt;line-height:1.3;color:#3C3C3C;margin-top:4pt}
+.content{flex:1;min-height:0;padding:8pt 36pt 0 36pt}
+.foot{flex:none;height:23pt;padding:0 36pt;display:flex;justify-content:space-between;align-items:center;font-size:7.4pt;color:#6B7280;border-top:0.5pt solid #D9E2F3}
+.foot.light{border-top:0.5pt solid #2E75B6;color:#9DB7DA;padding:0 48pt;height:26pt}
+.pnum{font-weight:700;color:#1F3864}
+.ph{color:#BF8F00;font-weight:700}
+
+/* ---------- титул ---------- */
+.slide.title-slide{background:#1F3864;color:#fff;padding:0}
+.tlabel{padding:30pt 48pt 0;font-size:11pt;color:#9DB7DA}
+.ttitle{padding:12pt 48pt 0;font-size:34pt;line-height:1.1;font-weight:700;color:#fff;margin:0}
+.tsub{padding:12pt 48pt 0;font-size:12.5pt;line-height:1.38;color:#D9E2F3}
+.chips{display:flex;gap:14pt;padding:18pt 48pt 0}
+.chip{flex:1;background:#2E75B6;padding:9pt 8pt;text-align:center}
+.chip b{display:block;font-size:22pt;line-height:1.1;color:#fff}
+.chip span{display:block;font-size:8.8pt;color:#D9E2F3;margin-top:2pt}
+.ask{margin:16pt 48pt 0;background:rgba(255,255,255,0.09);border-left:3pt solid #FFBE89;padding:8pt 12pt;font-size:10.8pt;line-height:1.35;color:#fff}
+.team{display:flex;gap:10pt;margin:14pt 48pt 0}
+.team div{flex:1;background:rgba(255,255,255,0.07);border-top:2pt solid #2E75B6;padding:7pt 8pt}
+.team span{display:block;font-size:8pt;color:#9DB7DA;line-height:1.2}
+.team b{display:block;font-size:10pt;color:#fff;margin-top:2pt}
+
+/* ---------- общие блоки ---------- */
+.split{display:flex;gap:16pt;height:100%}
+.col-l{flex:1;min-width:0}
+.col-r{width:428pt;flex:none}
+.fig{display:flex;align-items:center;justify-content:center;min-height:0}
+.fig img{max-width:100%;max-height:100%;width:auto;height:auto}
+ul.bl{margin:0;padding-left:13pt;font-size:11.3pt;line-height:1.33}
+ul.bl li{margin-bottom:7pt}
+ul.bl li b{color:#1F3864}
+ul.bl li::marker{color:#2E75B6}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:10.6pt}
+.tbl th{background:#1F3864;color:#fff;font-weight:700;font-size:9.2pt;text-align:left;padding:5pt 7pt;line-height:1.15}
+.tbl td{padding:4.8pt 7pt;border-bottom:0.5pt solid #D9E2F3;vertical-align:top;line-height:1.22}
+.tbl tr:nth-child(even) td{background:#F4F7FC}
+.tbl td.b{font-weight:700;color:#1F3864;white-space:nowrap}
+.tbl td.c{text-align:center}
+.tbl.rt{font-size:9.6pt}
+.tbl.rt th{font-size:8.4pt;padding:4pt 6pt}
+.tbl.rt td{padding:4pt 6pt;line-height:1.2}
+.tbl.small{font-size:8.2pt}
+.tbl.small th{font-size:7.4pt;padding:2.6pt 4pt}
+.tbl.small td{padding:2.4pt 4pt;line-height:1.15}
+
+.badge{display:inline-block;background:#D9E2F3;color:#1F3864;font-size:8.6pt;font-weight:700;padding:2pt 6pt}
+
+/* ---------- слайд 2: As-Is ---------- */
+.vis{border:0.8pt solid #2E75B6;background:#F4F7FC;padding:10pt 12pt;height:100%;display:flex;flex-direction:column}
+.vis-h{font-size:9.6pt;font-weight:700;color:#1F3864;text-transform:uppercase;letter-spacing:0.2pt;margin-bottom:8pt}
+.levels{display:flex;flex-direction:column;gap:3pt}
+.lvl{display:flex;gap:8pt;align-items:flex-start}
+.lvl-h{width:92pt;flex:none;font-size:9.4pt;font-weight:700;color:#1F3864;line-height:1.15;padding-top:2pt;white-space:nowrap}
+.lvl-h b{font-size:11.5pt;color:#2E75B6;margin-left:2pt}
+.lvl-b{flex:1;display:flex;flex-wrap:wrap;gap:4pt;min-width:0}
+.lvl-chip{background:#fff;border:0.5pt solid #8FAADC;color:#1F3864;font-size:9pt;font-weight:700;padding:3pt 6pt;line-height:1.15}
+.lvl-chip.act{background:#D9E2F3;border-color:#2E75B6}
+.lvl-chip.app{background:#1F3864;border-color:#1F3864;color:#fff}
+.lvl-arrow{width:92pt;text-align:center;color:#2E75B6;font-size:9pt;font-weight:700;line-height:1;margin:-1pt 0}
+.no-row{display:flex;flex-wrap:wrap;gap:5pt;margin-top:10pt}
+.no{background:#fff;border:0.7pt solid #C00000;color:#C00000;font-size:9pt;font-weight:700;padding:3.5pt 6pt}
+.gap-h{font-size:9.4pt;font-weight:700;color:#1F3864;margin-top:10pt}
+
+/* ---------- полоса gap ---------- */
+.gapbar{display:flex;height:22pt;margin-top:4pt;font-size:9.2pt;font-weight:700;color:#fff;overflow:hidden}
+.gapbar span{display:flex;align-items:center;justify-content:center}
+.gapbar .crit{background:#C00000;flex:12}
+.gapbar .high{background:#BF8F00;flex:9}
+.gapbar .mid{background:#548235;flex:3}
+.gapbar.vert{flex-direction:column;height:auto;width:100%}
+.gapbar.vert span{height:34pt}
+
+/* ---------- слайд 3: цели и KPI ---------- */
+.goals{display:flex;gap:12pt}
+.goal{flex:1;border-top:3pt solid #1F3864;background:#F4F7FC;padding:11pt 13pt}
+.goal .gv{font-size:30pt;font-weight:700;color:#1F3864;line-height:1.08}
+.goal .gl{font-size:10.4pt;color:#3C3C3C;margin-top:4pt;line-height:1.28}
+.kpis{display:flex;gap:11pt;margin-top:16pt}
+.kpi{flex:1;border:0.6pt solid #2E75B6;background:#fff;padding:11pt 11pt;min-width:0}
+.kpi .kv{font-size:28pt;font-weight:700;color:#2E75B6;line-height:1.05}
+.kpi .kt{font-size:11pt;color:#1A1A1A;margin-top:4pt;line-height:1.25}
+
+/* ---------- шапки/чипы ---------- */
+.chips2{display:flex;flex-wrap:wrap;gap:8pt;margin-bottom:10pt}
+.chip2{flex:1 1 44%;background:#1F3864;color:#fff;padding:7pt 8pt;text-align:center;font-size:15pt;font-weight:700;line-height:1.1}
+.chip2 small{display:block;font-size:8.6pt;font-weight:400;color:#D9E2F3;margin-top:1pt}
+.smallchips{display:flex;flex-wrap:wrap;gap:5pt;margin-bottom:8pt}
+.smallchip{background:#EDE7F6;border:0.6pt solid #2E75B6;color:#1F3864;font-size:8.6pt;font-weight:700;padding:3pt 6pt}
+.smallchip.a{background:#D9E2F3}
+.smallchip.g{background:#E2EFDA;border-color:#548235;color:#3B5C26}
+
+/* ---------- компоненты приложений ---------- */
+.grp{font-size:9.4pt;font-weight:700;color:#1F3864;text-transform:uppercase;letter-spacing:.3pt;margin:7pt 0 4pt}
+.grp.first{margin-top:0}
+.comp{display:flex;gap:8pt;align-items:baseline;background:#F4F7FC;border-left:3pt solid #2E75B6;padding:6pt 9pt;margin-bottom:6pt}
+.comp.ext{border-left-color:#BF8F00}
+.comp b{font-size:11pt;color:#1F3864;min-width:52pt}
+.comp span{font-size:9.8pt;line-height:1.25}
+.proto{font-size:9.2pt;color:#1A1A1A;margin-top:6pt;line-height:1.3}
+.acc{font-size:10pt;font-weight:700;color:#3B5C26;background:#E2EFDA;border-left:3pt solid #548235;padding:6pt 9pt;margin-top:8pt;line-height:1.25}
+
+/* ---------- слайд 5: способности ---------- */
+.caps{display:flex;gap:9pt}
+.cap{flex:1;border-top:3pt solid #1F3864;background:#F4F7FC;padding:9pt 8pt;min-width:0}
+.cap h4{margin:0 0 7pt;font-size:10.4pt;line-height:1.22;color:#1F3864;font-weight:700}
+.cap .ci{background:#fff;border:0.5pt solid #8FAADC;padding:6pt 6pt;margin-bottom:5pt;font-size:9.4pt;line-height:1.22}
+.cap .ci b{color:#2E75B6;margin-right:2pt}
+.cap .ci.last{margin-bottom:0}
+.cap:nth-child(2){border-top-color:#2E75B6}
+.cap:nth-child(3){border-top-color:#548235}
+.cap:nth-child(4){border-top-color:#BF8F00}
+.cap:nth-child(5){border-top-color:#7B5EA7}
+.capband{display:flex;gap:11pt;margin-top:14pt}
+.capband .bd{flex:1;padding:8pt 11pt;font-size:9.6pt;line-height:1.3;background:#fff;border:0.6pt solid #D9E2F3}
+.capband .bd.hi{background:#E2EFDA;border-color:#548235;font-weight:700;color:#3B5C26;font-size:10pt}
+
+/* ---------- CG-полоса ---------- */
+.cgstrip{display:flex;gap:5pt;margin-top:11pt}
+.cg{flex:1;border-top:2.5pt solid #2E75B6;background:#F4F7FC;padding:7pt 4pt;text-align:center;min-width:0}
+.cg b{display:block;font-size:11pt;color:#1F3864;line-height:1.1}
+.cg span{display:block;font-size:9pt;color:#2E75B6;font-weight:700}
+.cg small{display:block;font-size:8.8pt;color:#3C3C3C;line-height:1.18;margin-top:2pt}
+.cg.first{border-top-color:#548235}
+.cg.last{border-top-color:#C00000}
+.s9 .col-r{width:452pt;align-self:center}
+.s9 .col-r img{height:248pt;width:auto;max-width:100%;max-height:none}
+.s9 ul.bl{font-size:12.6pt;line-height:1.38}
+.s9 ul.bl li{margin-bottom:9pt}
+
+/* ---------- слайд 10: бюджет ---------- */
+.dir7{display:flex;gap:8pt}
+.dir{flex:1;border-top:2.5pt solid #2E75B6;background:#F4F7FC;padding:8pt 8pt;min-width:0}
+.dir b{display:block;font-size:17.5pt;color:#1F3864;line-height:1.08}
+.dir span{display:block;font-size:9.2pt;color:#3C3C3C;line-height:1.2;margin-top:3pt}
+.dir small{display:block;font-size:9pt;color:#6B7280;margin-top:2pt}
+.dir.d1{border-top-color:#1F3864}
+.dir.d2{border-top-color:#2E75B6}
+.dir.d3{border-top-color:#7B5EA7}
+.dir.d4{border-top-color:#BF8F00}
+.dir.d5{border-top-color:#C00000}
+.dir.d6{border-top-color:#548235}
+.dir.d7{border-top-color:#6B7280}
+.budget-row{display:flex;gap:14pt;margin-top:17pt;align-items:stretch}
+.bcol{flex:1;min-width:0}
+.bcol h5{margin:0 0 5pt;font-size:9.4pt;color:#1F3864;font-weight:700;letter-spacing:.2pt}
+.stack{display:flex;height:44pt;overflow:hidden;margin-top:18pt;border:0.5pt solid #D9E2F3}
+.stack span{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.6pt;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;line-height:1.1}
+.stack span small{display:block;font-size:8.2pt;font-weight:700;color:#fff;line-height:1.1;margin-top:1pt}
+.years{display:flex;gap:9pt}
+.year{flex:1;text-align:center;border:0.6pt solid #2E75B6;background:#fff;padding:8pt 6pt}
+.year b{display:block;font-size:19pt;color:#1F3864;line-height:1.08}
+.year span{display:block;font-size:8.8pt;color:#3C3C3C;line-height:1.22}
+.year small{display:block;font-size:8.8pt;color:#2E75B6;font-weight:700}
+.econ{display:flex;gap:9pt;margin-top:18pt;align-items:stretch}
+.echip{flex:1;background:#D9E2F3;padding:8pt 10pt;font-size:9.8pt;line-height:1.25;color:#1F3864}
+.echip b{font-size:15pt;display:block;line-height:1.1}
+.stamp{flex:none;background:#E2EFDA;border:1pt solid #548235;color:#3B5C26;font-weight:700;font-size:11pt;padding:8pt 12pt;display:flex;align-items:center;text-align:center;line-height:1.25}
+
+/* ---------- слайд 11: матрица рисков ---------- */
+.matrix{display:grid;grid-template-columns:14pt repeat(5, 48pt);grid-template-rows: repeat(5, 48pt) 14pt;gap:2pt}
+.mx-cell{border:0.5pt solid #D9E2F3;background:#FAFBFE;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1pt;padding:2pt;min-width:0}
+.mx-cell.hi{background:#FBE9E9;border-color:#E7B3B3}
+.mx-cell.md{background:#FCF4E0;border-color:#E8D49A}
+.mx-cell.lo{background:#EEF5EA;border-color:#BFD6B0}
+.mx-dot{font-size:5.9pt;font-weight:700;line-height:1;padding:1.2pt 1.6pt;color:#fff;background:#C00000}
+.mx-dot.md{background:#BF8F00}
+.mx-dot.lo{background:#548235}
+.mx-lbl{font-size:8.4pt;color:#5A6472;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mx-lbl.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.mx-wrap{display:flex;gap:5pt;align-items:stretch}
+.mx-col{display:flex;flex-direction:column;min-width:0}
+.mx-ax{font-size:9pt;font-weight:700;color:#1F3864;text-align:right;margin-bottom:3pt}
+.mx-ay{font-size:9pt;font-weight:700;color:#1F3864;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;padding-top:16pt}
+
+/* ---------- слайд 12 ---------- */
+.dec{display:flex;gap:12pt}
+.dec .d{flex:1;border-top:3pt solid #1F3864;background:#F4F7FC;padding:16pt 15pt}
+.dec .d .dn{font-size:9.6pt;color:#2E75B6;font-weight:700;letter-spacing:.3pt}
+.dec .d b{display:block;font-size:16.5pt;color:#1F3864;line-height:1.18;margin:6pt 0 7pt}
+.dec .d span{display:block;font-size:11pt;line-height:1.34;color:#1A1A1A}
+.thanks{margin-top:22pt;background:#1F3864;color:#fff;padding:18pt 20pt;display:flex;align-items:center;justify-content:space-between;gap:14pt}
+.thanks .th1{font-size:27pt;font-weight:700;letter-spacing:.3pt}
+.thanks .th2{font-size:9.8pt;color:#D9E2F3;line-height:1.35;text-align:right}
+.timeline{display:flex;gap:5pt;margin-top:18pt}
+.tl{flex:1;border-top:2pt solid #8FAADC;padding:7pt 4pt;font-size:9pt;color:#3C3C3C;text-align:center;line-height:1.2}
+.tl b{display:block;font-size:10.4pt;color:#1F3864}
+
+.q{border-top:3pt solid #1F3864;background:#F4F7FC;padding:7pt 9pt;min-width:0}
+.quads{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+.q .qh{display:flex;align-items:baseline;gap:6pt;margin-bottom:4pt}
+.q .qh b{font-size:17pt;line-height:1}
+.q .qh span{font-size:9.2pt;font-weight:700;color:#1F3864;text-transform:uppercase;letter-spacing:.2pt}
+.q ul{margin:0;padding-left:12pt;font-size:9pt;line-height:1.28}
+.q ul li{margin-bottom:2.5pt}
+.q ul li::marker{color:#2E75B6}
+.strats{display:flex;gap:8pt;margin-top:9pt}
+.st{flex:1;border-left:3pt solid #2E75B6;background:#fff;border-top:0.5pt solid #D9E2F3;border-right:0.5pt solid #D9E2F3;border-bottom:0.5pt solid #D9E2F3;padding:6pt 8pt;min-width:0}
+.sth{display:flex;justify-content:space-between;align-items:center;gap:4pt}
+.sth b{font-size:12pt;color:#1F3864;line-height:1.1;white-space:nowrap}
+.sth span{font-size:8.6pt;font-weight:700;color:#1F3864;background:#D9E2F3;border:0.5pt solid #8FAADC;padding:1.5pt 5pt;line-height:1.15;white-space:nowrap}
+.stt{font-size:8.8pt;line-height:1.25;margin-top:4pt;color:#1A1A1A}
+</style></head>
+<body>
+<div class="slide title-slide">
+<div class="tlabel">Совет директоров · Целевая архитектура</div>
+<h1 class="ttitle">Единый цифровой контур LMS: 18 месяцев, 50,0 млн ₽, 24 закрытых разрыва</h1>
+<div class="tsub">Целевая архитектура и план цифровой трансформации · 27 300 пользователей: 25 000 студентов, 1 800 преподавателей, 500 сотрудников · пик 5 000 · 15–30 млн запросов/мес · 152-ФЗ и ФСТЭК</div>
+<div class="chips">
+  <div class="chip"><b>50,0 млн ₽</b><span>бюджет на 36 мес</span></div>
+  <div class="chip"><b>18 мес</b><span>до эксплуатации</span></div>
+  <div class="chip"><b>24 gap</b><span>12 критических</span></div>
+  <div class="chip"><b>20 SR</b><span>требований СБ</span></div>
+</div>
+<div class="ask">Просим: утвердить бюджет 50 000 000 ₽ на 36 мес и старт Wave 1 с M7 · назначить владельцев академических данных и совет по изменениям</div>
+<div class="team">
+  <div><span>Бизнес-архитектор</span><b>[ФИО]</b></div>
+  <div><span>Архитектор ИС (приложений)</span><b>[ФИО]</b></div>
+  <div><span>Технологический архитектор</span><b>[ФИО]</b></div>
+  <div><span>Менеджер по изменениям (PM)</span><b>[ФИО]</b></div>
+</div>
+<div class="foot light"><span>Конфиденциально · v1.0 · Источник: ТЗ v1 · 04_Бюджет · 02_Gap-анализ · 06_Требования_СБ · 08_Допущения · 03_Roadmap_TOGAF</span><span>1 / 12</span></div>
+</div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">As-Is: система-остров без единого входа и доказанного 152-ФЗ</h1><div class="key">Сейчас нет единой цифровой среды: учёт разрознен, интеграции с деканатом нет, ИБ и восстановление не подтверждены.</div></div>
+<div class="content"><div class="split"><div class="col-l"><ul class="bl"><li><b>8 бизнес-сервисов в 3 приложениях</b> (LMS-платформа, Api-шлюз, система деканата) — LMS нет как единой точки входа</li><li><b>24 разрыва, из них 12 критических:</b> сеть и СУБД, IAM, шифрование, резервное копирование, SIEM, 152-ФЗ</li><li><b>Три конфликта:</b> студенты ↔ деканат (несовместимость legacy), преподаватели ↔ администрация (сопротивление), руководство ↔ ИТ (50 млн ₽)</li></ul></div><div class="col-r"><div class="vis"><div class="vis-h">As-Is · 4 актора → 6 процессов → 3 приложения</div><div class="levels"><div class="lvl"><div class="lvl-h">Акторы: <b>4</b></div><div class="lvl-b"><span class="lvl-chip act">Студент</span><span class="lvl-chip act">Преподаватель</span><span class="lvl-chip act">Сотрудник деканата</span><span class="lvl-chip act">IT-поддержка</span></div></div><div class="lvl-arrow">↓</div><div class="lvl"><div class="lvl-h">Процессы: <b>6</b></div><div class="lvl-b"><span class="lvl-chip ">Запись на курс</span><span class="lvl-chip ">Проведение курса</span><span class="lvl-chip ">Оценивание студента</span><span class="lvl-chip ">Ведение академических записей</span><span class="lvl-chip ">Формирование расписаний</span><span class="lvl-chip ">IT-поддержка пользователей</span></div></div><div class="lvl-arrow">↓</div><div class="lvl"><div class="lvl-h">Приложения: <b>3</b></div><div class="lvl-b"><span class="lvl-chip app">LMS-платформа</span><span class="lvl-chip app">Api-шлюз</span><span class="lvl-chip app">Система деканата</span></div></div></div><div class="no-row"><span class="no">НЕТ · SSO</span><span class="no">НЕТ · SIEM</span><span class="no">НЕТ · DR</span><span class="no">НЕТ · HA</span><span class="no">НЕТ · шифрование</span></div><div class="gap-h">24 разрыва</div><div class="gapbar"><span class="crit">12 критических</span><span class="high">9 высоких</span><span class="mid">3 средних</span></div></div></div></div></div>
+<div class="foot"><span>Источник: models/as-is/LMS_AsIs.archimate · 02_Gap-анализ · docs/stakeholders-capabilities-swot.pdf · reports/renders/01_context.png (резерв) · говорит: <b>БА</b></span><span class="pnum">2 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">Цель: 99,9% доступности, 80% MAU и 50,0 млн ₽ — всё измеримо</h1><div class="key">Три цели и шесть KPI с формулой, источником и периодичностью — успех проверяется, а не декларируется.</div></div>
+<div class="content"><div class="goals"><div class="goal"><div class="gv">≥ 99,9%</div><div class="gl">доступность LMS в месяц (порог кейса ≥ 99%); RPO ≤ 1 ч, RTO ≤ 4 ч</div></div><div class="goal"><div class="gv">152-ФЗ · ФСТЭК</div><div class="gl">соответствие и защита персональных данных: 20 требований СБ SR-01…SR-20</div></div><div class="goal"><div class="gv">≤ 50,0 млн ₽</div><div class="gl">стоимость владения за 36 месяцев; Constraint в To-Be модели</div></div></div><div class="kpis"><div class="kpi"><div class="kv">≥ 80%</div><div class="kt">MAU: студенты с значимым действием в LMS за 30 дней</div></div><div class="kpi"><div class="kv">≥ 85%</div><div class="kt">курсов активно ведутся в LMS</div></div><div class="kpi"><div class="kv">≥ 99%</div><div class="kt">корректно сверенных академических записей</div></div><div class="kpi"><div class="kv">≤ 50 млн ₽</div><div class="kt">полная стоимость = факт + обязательства + план</div></div><div class="kpi"><div class="kv">≥ 99,9%</div><div class="kt">доступность LMS = (T − простой) / T × 100%</div></div><div class="kpi"><div class="kv">≥ 90%</div><div class="kt">проверенных курсов проходят чек-лист методистов</div></div></div></div>
+<div class="foot"><span>Источник: docs/stakeholders-capabilities-swot.pdf (стр. 1–2) · 08_Допущения · models/to-be/LMS_ToBe_Technology.archimate (Goal ×3, Constraint ≤ 50 000 000 ₽) · говорит: <b>БА</b></span><span class="pnum">3 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">Шесть групп стейкхолдеров, три конфликта — у каждого свой KPI</h1><div class="key">Мы не обещаем всем одного: у каждой группы свой измеримый KPI, а три конфликта закрыты договорённостями.</div></div>
+<div class="content"><table class="tbl"><tr><th style="width:19%">Группа</th><th style="width:31%">Интерес</th><th style="width:26%">KPI</th><th>Риск / конфликт</th></tr><tr><td class="b">Студенты</td><td>Единый доступ к учебным курсам и материалам</td><td>MAU ≥ 80%</td><td>Неполные сведения из старых систем</td></tr><tr><td class="b">Преподаватели</td><td>Удобные инструменты ведения курсов при сохранении педагогической роли</td><td>≥ 85% курсов в LMS</td><td>Сопротивление и рост трудоёмкости</td></tr><tr><td class="b">Деканат</td><td>Корректность академических записей и непрерывность учёта</td><td>≥ 99% корректно сверенных записей</td><td>Несовместимость legacy-систем</td></tr><tr><td class="b">Руководство университета</td><td>Цели трансформации и контроль инвестиций</td><td>Совокупные затраты ≤ 50 млн ₽</td><td>Рост стоимости и объёма проекта</td></tr><tr><td class="b">ИТ-служба и ИБ</td><td>Эксплуатационная устойчивость, защита данных, управляемость платформы</td><td>Доступность LMS ≥ 99% в месяц</td><td>Техническая сложность</td></tr><tr><td class="b">Методисты</td><td>Единые требования к качеству электронных курсов</td><td>≥ 90% проверенных курсов по чек-листу</td><td>Стандартизация повышает нагрузку</td></tr></table><table class="tbl" style="margin-top:8pt"><tr><th style="width:18%">Конфликт</th><th style="width:19%">Причина</th><th>Договорённость и мера</th><th style="width:8%">Волна</th></tr><tr><td class="b">Студенты ↔ Деканат</td><td>несовместимость legacy</td><td>обследование данных и поэтапная проверяемая миграция; критерий ≥ 99% совпадений (G-09)</td><td class="c">W3</td></tr><tr><td class="b">Преподаватели ↔ администрация</td><td>цифровизация как угроза профессии</td><td>пилот на 3 факультетах 1,0 млн ₽ · обучение 1,2 млн ₽ · изменения 0,6 млн ₽ (6.1–6.3, R-10)</td><td class="c">W4</td></tr><tr><td class="b">Руководство ↔ ИТ-команда</td><td>объём против бюджета 50 млн ₽</td><td>приоритет обязательным учебным сценариям; резерв 4,7 млн ₽ (7.1, R-08)</td><td class="c">CG0–CG9</td></tr></table></div>
+<div class="foot"><span>Источник: docs/stakeholders-capabilities-swot.pdf · 04_Бюджет 6.1–6.3 · 05_Риски R-10 · 02_Gap-анализ G-09 · models/as-is/LMS_AsIs.archimate · говорит: <b>БА</b></span><span class="pnum">4 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">15 способностей в 5 группах: LMS закрывает ядро, деканат остаётся источником истины</h1><div class="key">Карта способностей показывает, что цифровизируется ядро образовательного процесса, а не весь вуз сразу.</div></div>
+<div class="content"><div class="caps"><div class="cap"><h4>1. Управление образовательными программами</h4><div class="ci"><b>1.1</b>Управление образовательными программами</div><div class="ci"><b>1.2</b>Планирование образовательной деятельности</div><div class="ci last"><b>1.3</b>Управление реализацией образовательных программ</div></div><div class="cap"><h4>2. Управление образовательным контентом</h4><div class="ci"><b>2.1</b>Разработка учебно-методического обеспечения</div><div class="ci"><b>2.2</b>Управление учебными материалами</div><div class="ci last"><b>2.3</b>Управление оценочными материалами</div></div><div class="cap"><h4>3. Управление контингентом и академической информацией</h4><div class="ci"><b>3.1</b>Управление данными обучающихся</div><div class="ci"><b>3.2</b>Управление академическими результатами</div><div class="ci last"><b>3.3</b>Управление академической документацией</div></div><div class="cap"><h4>4. Взаимодействие и поддержка участников</h4><div class="ci"><b>4.1</b>Управление коммуникациями участников</div><div class="ci"><b>4.2</b>Информационное сопровождение образовательной деятельности</div><div class="ci last"><b>4.3</b>Поддержка участников образовательного процесса</div></div><div class="cap"><h4>5. Управление качеством и цифровым обеспечением</h4><div class="ci"><b>5.1</b>Управление качеством образования</div><div class="ci"><b>5.2</b>Аналитическое обеспечение образовательной деятельности</div><div class="ci last"><b>5.3</b>Управление цифровыми образовательными сервисами</div></div></div><div class="capband"><div class="bd hi">LMS на Rails закрывает ядро: контент, обучение, оценивание, расписание, личный кабинет. Академические записи ведёт деканат — источник истины; обмен через адаптер (≥ 99% совпадений, G-09).</div><div class="bd"><b>Ценность по канве Остервальдера:</b> студентам — единая точка доступа · преподавателям — управление курсом без замены роли · деканату — согласованность данных · руководству — управляемая цифровизация.</div></div></div>
+<div class="foot"><span>Источник: docs/stakeholders-capabilities-swot.pdf (разд. 3) · docs/osterwalder-canvas.pdf · 01_Целевая_архитектура (A-LMS, A-LEG) · говорит: <b>БА</b></span><span class="pnum">5 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">To-Be: LMS на Rails + API Gateway, легаси-деканат за адаптером</h1><div class="key">Ландшафт сжимается до LMS на Rails, интеграционной платформы и шлюза к деканату — без замены легаси.</div></div>
+<div class="content"><div class="split"><div class="col-l"><div class="grp first">Приложения</div><div class="comp"><b>A-LMS</b><span>8,0 млн ₽ · LMS на Ruby on Rails · референс Canvas LMS (AGPL-3.0)</span></div><div class="comp"><b>A-INT</b><span>3,5 млн ₽ · API Gateway + адаптер к деканату</span></div><div class="comp"><b>A-BI</b><span>аналитический модуль · только чтение</span></div><div class="grp">Внешняя система</div><div class="comp ext"><b>A-LEG</b><span>0 ₽ · система деканата — внешняя, за шлюзом</span></div><div class="proto"><b>Протоколы:</b> REST <code>/api/v1</code> · OIDC/SAML 2.0 (Keycloak) · S3 API · SFTP/SMTP</div><div class="acc">G-09: ≥ 99% совпадений при контрольной сверке; 0 расхождений по оценкам и приказам</div></div><div class="col-r fig"><img src="../../renders/01_context.png" alt="To-Be: контекст, приложения и сервисы"></div></div></div>
+<div class="foot"><span>Источник: reports/renders/01_context.png · 01_Целевая_архитектура (A-LMS 8 000 000, A-INT 3 500 000, A-LEG 0, A-BI) · 02_Gap-анализ G-09 · 04_Бюджет 2.1–2.5, 3.1–3.4 · говорит: <b>АИС</b></span><span class="pnum">6 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">To-Be ИБ: 3 зоны доступности, 20 контролей СБ, RPO ≤1 ч и RTO ≤4 ч</h1><div class="key">Инфраструктура и ИБ спроектированы под 152-ФЗ: данные в РФ, три зоны, единый вход, SIEM и проверяемое восстановление.</div></div>
+<div class="content"><div class="split"><div class="col-l"><div class="chips2"><div class="chip2">3 AZ<small>Yandex Cloud, ru-central1 (РФ)</small></div><div class="chip2">20 SR<small>SR-01…SR-20 с доказательствами</small></div><div class="chip2">RPO ≤ 1 ч<small>потеря данных</small></div><div class="chip2">RTO ≤ 4 ч<small>восстановление</small></div></div><ul class="bl"><li><b>Платформа:</b> K8s 5 узлов · PostgreSQL 16 HA 2 узла 500 ГБ · Valkey HA · S3 5 ТБ · ALB · CDN</li><li><b>ИБ-контур:</b> Keycloak + MFA · KMS и КриптоПро (ГОСТ TLS) · WAF и DDoS · MaxPatrol SIEM/VM · Kaspersky · Cloud Backup 3-2-1</li><li><b>Доказательства:</b> акт аудита 152-ФЗ/ФСТЭК · пентест ×2 · учения DR · ИБ 7,5 млн ₽ (15%) · SR-01…SR-45: 20 + 25 (P0 26 / P1 15 / P2 4)</li></ul></div><div class="col-r fig"><img src="../../renders/02_infrastructure_security.png" alt="To-Be: инфраструктура, СБ и эксплуатация"></div></div></div>
+<div class="foot"><span>Источник: reports/renders/02_infrastructure_security.png · 01_Целевая_архитектура (T-CLOUD, T-K8S, T-PG, T-REDIS, T-S3, T-ALB, T-WAF, T-KMS, T-SIEM, T-IDP) · 06_Требования_СБ · 04_Бюджет 4.x, 5.x · 08_Допущения · говорит: <b>ТА</b></span><span class="pnum">7 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">24 разрыва, 12 критических: семь из них задают волны и стоимость</h1><div class="key">Из 24 разрывов мы показываем семь критических, которые задают последовательность волн и стоимость.</div></div>
+<div class="content"><div class="split"><div class="col-l"><table class="tbl"><tr><th style="width:11%">Gap ID</th><th style="width:20%">Домен</th><th>As-Is → To-Be</th><th style="width:9%">Волна</th></tr><tr><td class="b">G-01 · G-03</td><td>Хостинг, сеть, вычисления</td><td>площадки и платформы нет → Yandex Cloud (3 зоны), Kubernetes (5 узлов)</td><td class="c">W1 / W2</td></tr><tr><td class="b">G-04</td><td>СУБД</td><td>старая база деканата без резерва → PostgreSQL 16 HA, 2 узла, диск 500 ГБ</td><td class="c">W2</td></tr><tr><td class="b">G-09</td><td>Интеграция с деканатом</td><td>интеграции нет → API Gateway + адаптер, сверка ≥ 99%</td><td class="c">W3</td></tr><tr><td class="b">G-10</td><td>Идентификация и доступ</td><td>свои логины везде → Keycloak: SSO, MFA, роли</td><td class="c">W1</td></tr><tr><td class="b">G-11</td><td>Шифрование</td><td>шифрование не подтверждено → TLS/ГОСТ TLS, KMS, диски и копии</td><td class="c">W4</td></tr><tr><td class="b">G-16</td><td>SIEM и ИБ-мониторинг</td><td>SIEM нет → MaxPatrol SIEM: правила, оповещения, связка с ITSM</td><td class="c">W4</td></tr><tr><td class="b">G-20</td><td>152-ФЗ и ФСТЭК</td><td>нет модели угроз и оценки → модель угроз, аудит, соответствие</td><td class="c">W4</td></tr></table></div><div class="col-r"><div class="gapbar vert"><span class="crit">12 критических</span><span class="high">9 высоких</span><span class="mid">3 средних</span></div></div></div></div>
+<div class="foot"><span>Источник: 02_Gap-анализ (24 строки: 12/9/3) · 03_Roadmap_TOGAF (волны W1–W5) · 05_Риски R-01…R-06 · говорит: <b>АИС</b></span><span class="pnum">8 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">18 месяцев до эксплуатации: 6 волн и 10 контрольных точек CG0–CG9</h1><div class="key">Дорожная карта TOGAF ADM укладывает переход в 18 месяцев и 6 волн с измеримыми воротами CG0–CG9.</div></div>
+<div class="content s9wrap"><div class="split s9" style="height:auto"><div class="col-l"><ul class="bl"><li><b>ADM A–F (M1–8):</b> видение, бизнес-, ИС- и техархитектура, решения, план и бюджет — ворота CG0–CG2</li><li><b>Волны:</b> W1 landing zone (M7–10) · W2 LMS core (M9–12) · W3 интеграция (M11–14) · W4 ИБ и пилот (M13–16) · W5 rollout и DR (M15–17)</li><li><b>Phase H (M17–18)</b> и эксплуатация до M36: SLA/SLO, совет по изменениям, передача в ИТ-службу</li></ul></div><div class="col-r fig"><img src="../../renders/03_roadmap.png" alt="To-Be: дорожная карта"></div></div><div class="cgstrip"><div class="cg first"><b>CG0</b><span>M0–1</span><small>устав · команда · бюджет</small></div><div class="cg "><b>CG1</b><span>M1–3</span><small>видение · бизнес-архитектура</small></div><div class="cg "><b>CG2</b><span>M2–8</span><small>архитектуры · решения · план</small></div><div class="cg "><b>CG3</b><span>M7–10</span><small>W1 · landing zone</small></div><div class="cg "><b>CG4</b><span>M9–12</span><small>W2 · ядро LMS</small></div><div class="cg "><b>CG5</b><span>M11–14</span><small>W3 · интеграция ≥ 99%</small></div><div class="cg "><b>CG6/7</b><span>M13–16</span><small>W4 · аудит 152-ФЗ · пилот</small></div><div class="cg last"><b>CG8/9</b><span>M15–18</span><small>W5 · запуск · DR · передача</small></div></div></div>
+<div class="foot"><span>Источник: reports/renders/03_roadmap.png · 03_Roadmap_TOGAF (16 строк, CG0–CG9, итог 50 000 000) · diagrams/roadmap/ToBe_Roadmap.puml · говорит: <b>PM</b></span><span class="pnum">9 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">50,0 млн ₽ сходятся до рубля: 33,6 / 11,7 / 4,7 млн</h1><div class="key">Бюджет 50,0 млн ₽ собран из 50 строк и сходится по направлениям и годам — 13 ₽ на студента в месяц за облако.</div></div>
+<div class="content"><div class="dir7"><div class="dir d1"><b>7.0 млн ₽</b><span>Управление и архитектура</span><small>14 %</small></div><div class="dir d2"><b>8.0 млн ₽</b><span>Реализация LMS</span><small>16 %</small></div><div class="dir d3"><b>6.5 млн ₽</b><span>Интеграция и миграция</span><small>13 %</small></div><div class="dir d4"><b>11.7 млн ₽</b><span>Облачная инфраструктура</span><small>23.4 %</small></div><div class="dir d5"><b>7.5 млн ₽</b><span>Информационная безопасность</span><small>15 %</small></div><div class="dir d6"><b>4.6 млн ₽</b><span>Внедрение и обучение</span><small>9.2 %</small></div><div class="dir d7"><b>4.7 млн ₽</b><span>Резерв</span><small>9.4 %</small></div></div><div class="budget-row"><div class="bcol"><h5>7 НАПРАВЛЕНИЙ · 50,0 МЛН ₽</h5><div class="stack"><span style="flex:14;background:#1F3864">7.0<small>Управление</small></span><span style="flex:16;background:#2E75B6">8.0<small>LMS</small></span><span style="flex:13;background:#7B5EA7">6.5<small>Интеграция</small></span><span style="flex:23.4;background:#BF8F00">11.7<small>Инфраструктура</small></span><span style="flex:15;background:#C00000">7.5<small>Безопасность</small></span><span style="flex:9.2;background:#548235">4.6<small>Обучение</small></span><span style="flex:9.4;background:#6B7280">4.7<small>Резерв</small></span></div></div></div><div class="budget-row" style="margin-top:10pt"><div class="bcol"><h5>ПО ГОДАМ: 28,5 + 13,3 + 8,2 = 50,0 МЛН ₽</h5><div class="years"><div class="year"><b>28,5 млн ₽</b><span>Год 1 · M1–M12</span><small>57 %</small></div><div class="year"><b>13,3 млн ₽</b><span>Год 2 · M13–M24</span><small>26,6 %</small></div><div class="year"><b>8,2 млн ₽</b><span>Год 3 · M25–M36</span><small>16,4 %</small></div></div></div></div><div class="econ"><div class="echip"><b>13 ₽</b>облако / студент·мес (325 тыс. ₽/мес)</div><div class="echip"><b>≈ 667 ₽</b>полная стоимость владения / студент·год</div><div class="echip"><b>2 000 ₽</b>на студента за 36 мес (50 млн / 25 000)</div><div class="echip"><b>300 ₽</b>ИБ 7,5 млн ₽ (15 %) / студент</div><div class="econ-stamp"><div class="stamp">Проверка лимита<br>50 000 000 ₽ — OK</div></div></div></div>
+<div class="foot"><span>Источник: 04_Бюджет (сводка, бюджет по годам, 50 строк, контрольная строка «OK») · 08_Допущения · 07_Источники №7–21 · 03_Roadmap_TOGAF · говорит: <b>PM</b></span><span class="pnum">10 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">Топ-6 рисков: интеграция с деканатом (16) и 152-ФЗ (15) — под контролем</h1><div class="key">Самые тяжёлые риски — интеграция с деканатом и несоответствие 152-ФЗ — уже имеют владельца, триггер и меры в бюджете.</div></div>
+<div class="content"><div class="split"><div class="col-l"><div class="mx-wrap"><div class="mx-ay">Влияние I ↑</div><div class="mx-col"><div class="mx-ax">Вероятность L →</div><div class="matrix"><div class="mx-lbl"></div><div class="mx-lbl">1</div><div class="mx-lbl">2</div><div class="mx-lbl">3</div><div class="mx-lbl">4</div><div class="mx-lbl">5</div><div class="mx-lbl v">I = 5</div><div class="mx-cell "></div><div class="mx-cell "><span class="mx-dot lo">R-05</span></div><div class="mx-cell hi"><span class="mx-dot">R-01</span><span class="mx-dot">R-02</span><span class="mx-dot">R-04</span><span class="mx-dot">R-06</span></div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-lbl v">I = 4</div><div class="mx-cell "></div><div class="mx-cell "><span class="mx-dot lo">R-16</span><span class="mx-dot lo">R-20</span></div><div class="mx-cell "><span class="mx-dot md">R-07</span><span class="mx-dot md">R-08</span><span class="mx-dot md">R-12</span><span class="mx-dot md">R-13</span><span class="mx-dot md">R-15</span><span class="mx-dot md">R-17</span></div><div class="mx-cell hi"><span class="mx-dot">R-03</span></div><div class="mx-cell "></div><div class="mx-lbl v">I = 3</div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-cell "><span class="mx-dot lo">R-11</span><span class="mx-dot lo">R-18</span></div><div class="mx-cell "><span class="mx-dot md">R-09</span><span class="mx-dot md">R-10</span><span class="mx-dot md">R-14</span><span class="mx-dot md">R-19</span></div><div class="mx-cell "></div><div class="mx-lbl v">I = 2</div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-lbl v">I = 1</div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-cell "></div><div class="mx-lbl"></div><div class="mx-lbl">L = 1</div><div class="mx-lbl">L = 2</div><div class="mx-lbl">L = 3</div><div class="mx-lbl">L = 4</div><div class="mx-lbl">L = 5</div></div></div></div></div><div class="col-r" style="width:456pt"><table class="tbl rt"><tr><th style="width:7%">ID</th><th style="width:20%">Риск</th><th style="width:6%">Оценка</th><th style="width:27%">Мера (строка бюджета)</th><th style="width:22%">Триггер</th><th>Владелец</th></tr><tr><td class="b">R-03</td><td>Интеграция с деканатом</td><td class="c"><b>16</b></td><td>обследование и адаптер (3.2), сверка ≥ 99% (3.4)</td><td>> 1% ошибок при сверке</td><td>Архитектор ИС</td></tr><tr><td class="b">R-01</td><td>Утечка персональных данных</td><td class="c"><b>15</b></td><td>второй фактор, шифрование, SIEM</td><td>странный доступ или сигнал DLP</td><td>Безопасник</td></tr><tr><td class="b">R-02</td><td>Несоответствие 152-ФЗ/ФСТЭК</td><td class="c"><b>15</b></td><td>аудит, модель угроз, средства защиты</td><td>замечания аудита или СБ</td><td>Безопасник</td></tr><tr><td class="b">R-04</td><td>Потеря данных при переносе</td><td class="c"><b>15</b></td><td>пробный перенос, контрольные суммы, откат</td><td>расхождение > 0,5%</td><td>Админ БД</td></tr><tr><td class="b">R-06</td><td>DDoS или шифровальщик</td><td class="c"><b>15</b></td><td>WAF и DDoS, EDR, неизменяемые копии</td><td>сигнал SIEM или рост трафика</td><td>Безопасник</td></tr><tr><td class="b">R-08</td><td>Превышение бюджета</td><td class="c"><b>12</b></td><td>резерв 4,7 млн ₽ (7.1), контрольные точки</td><td>прогноз > 48 млн ₽</td><td>Менеджер проекта</td></tr></table><div class="acc" style="margin-top:7pt">Резерв 4,7 млн ₽ (9,4%) привязан к 20 рискам; пересмотр на CG0–CG9. R-09: отставание > 2 недель → режем объём W5.</div></div></div></div>
+<div class="foot"><span>Источник: 05_Риски (20 рисков) · 04_Бюджет 6.1–6.5, 7.1 · 03_Roadmap_TOGAF CG3–CG9 · говорит: <b>ТА</b></span><span class="pnum">11 / 12</span></div></div>
+<div class="slide"><div class="bar"></div><div class="head"><h1 class="title">Просим: утвердить 50,0 млн ₽, старт Wave 1 с M7 и контрольные точки</h1><div class="key">Просим утвердить бюджет 50,0 млн ₽ и старт Wave 1 с месяца 7 с отчётностью на воротах CG0–CG9.</div></div>
+<div class="content"><div class="dec"><div class="d"><div class="dn">РЕШЕНИЕ 1</div><b>Бюджет 50 000 000 ₽ на 36 мес</b><span>Создание 33,6 · облако 11,7 · резерв 4,7 млн ₽. 50 строк детализации, проверка лимита — OK. Резерв под 20 рисков.</span></div><div class="d"><div class="dn">РЕШЕНИЕ 2</div><b>Старт Wave 1 с M7</b><span>Landing zone, IAM/SSO, базовый CI/CD. Владелец — технологический архитектор. Бюджет волны 6,0 млн ₽.</span></div><div class="d"><div class="dn">РЕШЕНИЕ 3</div><b>Владельцы данных и совет по изменениям</b><span>Phase H, M17–18. Следующий шаг — CG0 через 1 месяц: устав, команда 1,18 FTE, КП на 33,6 млн ₽.</span></div></div><div class="timeline"><div class="tl"><b>CG0 · через 1 мес</b>устав, команда 1,18 FTE, КП на 33,6 млн ₽</div><div class="tl"><b>M1–3 · CG1</b>видение и бизнес-архитектура</div><div class="tl"><b>M2–8 · CG2</b>архитектуры, решения, план</div><div class="tl"><b>M7–10 · W1/CG3</b>landing zone, 6,0 млн ₽</div><div class="tl"><b>M9–12 · CG4</b>ядро LMS принято</div><div class="tl"><b>M11–14 · CG5</b>интеграция: ≥ 99% сверка</div><div class="tl"><b>M13–16 · CG6/7</b>аудит 152-ФЗ и пилот</div><div class="tl"><b>M15–18 · CG8/9</b>запуск, DR, передача</div></div><div class="thanks"><div class="th1">Спасибо · Вопросы</div><div class="th2">БА — стейкхолдеры и способности · АИС — приложения и интеграции<br>ТА — инфраструктура и ИБ · PM — roadmap, бюджет, риски<br><span class="ph">[ФИО × 4]</span></div></div></div>
+<div class="foot"><span>Источник: 04_Бюджет (итог 50 000 000; 1.1–1.3 = 1,18 FTE; 7.1 резерв) · 03_Roadmap_TOGAF (CG0–CG9, Wave 1 6 000 000, Phase H 1 000 000) · 05_Риски R-08, R-09 · говорит: <b>PM</b></span><span class="pnum">12 / 12</span></div></div>
+
+<script>
+(function(){
+  if (location.search.indexOf('check') < 0) return;
+  var out = [];
+  function rectOf(e){ var r = e.getBoundingClientRect(); return r; }
+  document.querySelectorAll('.slide').forEach(function(s, i){
+    var r = s.getBoundingClientRect();
+    s.querySelectorAll('*').forEach(function(el){
+      if (el.tagName === 'SCRIPT' || el.id === 'ovf') return;
+      var b = el.getBoundingClientRect();
+      if (b.width === 0 && b.height === 0) return;
+      if (b.bottom > r.bottom + 1.5 || b.right > r.right + 1.5 || b.top < r.top - 1.5 || b.left < r.left - 1.5) {
+        out.push('s' + (i+1) + ':' + (el.className || el.tagName) + ' dB=' + Math.round(b.bottom - r.bottom) + ' dR=' + Math.round(b.right - r.right) + ' dT=' + Math.round(r.top - b.top) + ' dL=' + Math.round(r.left - b.left));
+      }
+      if (el.scrollHeight > el.clientHeight + 1.5 && el.clientHeight > 0 && getComputedStyle(el).overflow !== 'visible') {
+        out.push('s' + (i+1) + ':clip ' + (el.className || el.tagName) + ' ' + (el.scrollHeight - el.clientHeight));
+      }
+    });
+  });
+  var pre = document.createElement('pre');
+  pre.id = 'ovf';
+  pre.textContent = 'RESULT ' + JSON.stringify(out);
+  document.body.appendChild(pre);
+})();
+</script>
+
+</body></html>

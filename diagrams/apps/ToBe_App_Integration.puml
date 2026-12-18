@@ -1,0 +1,103 @@
+@startuml
+' ToBe_App_Integration
+' intent: appendix
+' decomposition: главная — ToBe_App_Integration.puml (кто с кем); протоколы — ToBe_App_Integration_Sync.puml; асинхронные потоки — ToBe_App_Integration_Async.puml
+' source: reports/kt2-gap-roadmap-budget.xlsx · листы 01_Целевая_архитектура (A-*, T-*), 02_Gap-анализ
+!pragma layout smetana
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam ArrowColor #34495E
+skinparam ArrowFontSize 12
+skinparam component {
+  BackgroundColor #D9E2F3
+  BorderColor #2E75B6
+  FontColor #1F3864
+}
+skinparam rectangle {
+  BackgroundColor #F7F9FC
+  BorderColor #7F8C9A
+}
+skinparam database {
+  BackgroundColor #E2EFDA
+  BorderColor #548235
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #808080
+}
+skinparam actor {
+  BackgroundColor #FFF4E5
+  BorderColor #B9770E
+}
+
+title Слой приложений и интеграций — To-Be
+
+package "Пользователи" as USERS #FFF9F0 {
+  actor "Студент" as STU
+  actor "Преподаватель" as TEA
+  actor "Деканат" as DEAN
+  actor "ИТ/ИБ" as ITOPS
+}
+
+node "Периметр" as EDGE {
+  component "WAF + ALB" as WAF
+}
+
+package "Прикладной слой" as APPS #F2F6FC {
+  component "Keycloak (IdP)" as IDP
+  component "Интеграционная платформа A-INT" as INT
+  component "API Gateway" as GW
+  component "Адаптер деканата A-ACL" as ACL
+
+  package "LMS на Rails (A-LMS)" as LMS #FFFFFF {
+    component "Курсы и контент" as M_COURSE
+    component "Задания" as M_TASK
+    component "Оценивание" as M_GRADE
+    component "Уведомления" as M_NOTIF
+    component "Отчёты" as M_REPORT
+    component "Интеграция" as M_INT
+  }
+
+  component "Аналитика A-BI" as BI
+  component "Почта" as MAIL
+  component "Service Desk" as ITSM
+}
+
+node "Внешние системы" as EXT {
+  component "Деканат (legacy)" as LEG
+}
+
+database "PostgreSQL" as PG
+database "PostgreSQL read-replica" as PGR
+node "S3" as S3
+node "Valkey" as CACHE
+node "SIEM" as SIEM
+
+' ---------- кто с кем ----------
+STU --> WAF : синхронно
+TEA --> WAF : синхронно
+DEAN --> WAF : синхронно
+ITOps --> WAF : синхронно
+
+WAF --> GW : синхронно
+GW --> LMS : синхронно
+GW --> ACL : синхронно
+ACL --> LEG : ГОСТ TLS
+GW --> IDP : OIDC/SAML
+LMS --> IDP : OIDC/SAML
+LMS --> PG : синхронно
+LMS --> S3 : синхронно
+LMS --> CACHE : синхронно
+LMS ..> ACL : асинхронно
+LMS ..> MAIL : асинхронно
+LMS ..> ITSM : асинхронно
+LMS --> SIEM : асинхронно
+BI --> PGR : синхронно
+LMS ..> PGR : асинхронно
+LEG ..> ACL : ПДн
+@enduml
